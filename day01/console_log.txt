@@ -1,0 +1,19 @@
+# Day 1 실행 기록 — Pyodide 콘솔
+# 주소: https://pyodide.org/en/stable/console.html (설치·로그인 없음)
+# 2026-12-23, macOS 브라우저에서 한 줄씩 입력하고 엔터. 화면 그대로 옮김
+
+Welcome to the Pyodide 314.0.8 terminal emulator 🐍
+Python 3.14.2 (main, Nov 13 2026 20:18:53) on WebAssembly/Emscripten
+Type "help", "copyright", "credits" or "license" for more information.
+>>> print("안녕, 코비!")
+안녕, 코비!
+>>> name = "코비"
+>>> print("안녕,", name)
+안녕, 코비
+>>> 30 * 12
+360
+>>> Print("안녕")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+NameError: name 'Print' is not defined. Did you mean: 'print'?
+>>>
