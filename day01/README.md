@@ -87,6 +87,7 @@ Python은 대문자와 소문자를 다른 글자로 봐요. 에러가 나도 �
 ## 파일
 
 - [`console_log.txt`](console_log.txt): 강의를 만들 때 Pyodide 콘솔에서 실제로 실행한 기록
+- [`day01_slides.pdf`](day01_slides.pdf): 영상 슬라이드 18장(PDF)
 
 ## 내일 · Day 2
 
