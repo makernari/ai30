@@ -1,0 +1,43 @@
+# Day 3 실행 기록 — macOS 터미널(zsh), 실습 폴더 ~/Documents/AI-Dev-30
+# 2026-12-23, Python 3.15.2. 명령은 $ 뒤, 그 아래가 실제 출력. 화면 그대로 옮기고 내 컴퓨터 경로 앞부분만 ~ 와 … 로 줄임
+# Windows는 python3 대신 python, pwd 결과는 Path 표 모양으로 나와요
+
+$ pwd
+~/Documents/AI-Dev-30
+$ ls
+day02
+day03
+$ python3 day03/check_env.py
+Python 버전: 3.15.2
+가상 환경 켜짐: False
+
+# 가상 환경 만들기: VS Code 명령 팔레트 → Python: Create Environment → Venv → Python 3.15
+# (터미널 명령으로는 python3 -m venv .venv 와 같은 일)
+# 휴지통으로 터미널을 닫고 Terminal › New Terminal → 프롬프트 맨 앞에 (.venv)
+
+(.venv) $ python --version
+Python 3.15.2
+(.venv) $ python day03/check_env.py
+Python 버전: 3.15.2
+가상 환경 켜짐: True
+(.venv) $ pip --version
+pip 26.3.1 from ~/Documents/AI-Dev-30/.venv/lib/python3.15/site-packages/pip (python 3.15)
+(.venv) $ pip list
+Package Version
+------- -------
+pip     26.3.1
+
+# 미션 1: 폴더 안으로 들어가 파일 이름만으로 실행하고 다시 나오기
+(.venv) $ cd day03
+(.venv) $ pwd
+~/Documents/AI-Dev-30/day03
+(.venv) $ python check_env.py
+Python 버전: 3.15.2
+가상 환경 켜짐: True
+(.venv) $ cd ..
+(.venv) $ pwd
+~/Documents/AI-Dev-30
+
+# 일부러 틀려 보기: 폴더 이름에서 0을 뺌 (앞부분 Python 위치는 컴퓨터마다 달라 … 로 줄임)
+(.venv) $ python day3/check_env.py
+…/Python: can't open file '~/Documents/AI-Dev-30/day3/check_env.py': [Errno 2] No such file or directory

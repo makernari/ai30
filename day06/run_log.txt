@@ -1,0 +1,58 @@
+# Day 6 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2
+# 2026-12-24, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 입력값은 명령 뒤 "# 입력:"에 적었어요. 기록으로 남길 때 입력을 미리 넣어 실행해서,
+# 내가 친 글자는 출력에 보이지 않아요. VS Code 터미널에서 직접 치면 "별명: 코비"처럼 같은 줄에 보여요.
+
+$ python day06/ask.py   # 입력: '코비'
+별명: 코비
+
+$ python day06/count.py   # 입력: '3'
+몇 봉지 살까요? <class 'str'>
+13500
+
+$ python day06/greet.py   # 입력: '코비'
+별명: 안녕하세요, 코비 님!
+안녕하세요, 코비님!
+코비님의 행운의 숫자는 7!
+
+$ python day06/mood.py   # 입력: '9'
+오늘 기분 점수(1~10): 최고의 하루가 될 거예요!
+점수: 9
+
+$ python day06/mood.py   # 입력: '6'
+오늘 기분 점수(1~10): 무난하고 편안한 하루예요.
+점수: 6
+
+$ python day06/mood.py   # 입력: '2'
+오늘 기분 점수(1~10): 오늘은 푹 쉬어 가요.
+점수: 2
+
+$ python day06/hello.py   # 입력: '코비' / '물병자리'
+별명: 별자리: 코비님, 반가워요!
+물병자리는 오늘 새로운 생각이 반짝여요.
+
+$ python day06/hello.py   # 입력: '모모' / '사자자리'
+별명: 별자리: 모모님, 반가워요!
+사자자리의 운세는 곧 AI에게 물어볼게요.
+
+$ python day06/oops.py
+  File ".../AI-Dev-30/day06/oops.py", line 2
+    if score >= 8
+                 ^
+SyntaxError: expected ':'
+
+$ python day06/oops2.py
+  File ".../AI-Dev-30/day06/oops2.py", line 3
+    print("최고의 하루가 될 거예요!")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2
+
+# 퀴즈: mood.py에 5를 입력하면?
+$ python day06/mood.py   # 입력: '5'
+오늘 기분 점수(1~10): 무난하고 편안한 하루예요.
+점수: 5
+
+# 미션 정답 예시 (2026-12-24, 같은 Python 3.15.2)
+$ python day06/mission_example.py   # 입력: '코비' / '물병자리' / '9'
+별명: 별자리: 기분 점수(1~10): 코비님의 별자리: 물병자리
+오늘은 행운이 가득해요!

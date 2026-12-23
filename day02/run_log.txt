@@ -1,0 +1,22 @@
+# Day 2 실행 기록 — macOS 터미널(zsh)
+# 실습 폴더: 문서/AI-Dev-30 (~/Documents/AI-Dev-30)에서 입력. 2026-12-23
+# Python 3.15.2 · Git 2.53.0 · VS Code 1.151.1(Python 확장 설치)
+
+% python3 --version
+Python 3.15.2
+% git --version
+git version 2.53.0
+% python3 day02/hello.py
+안녕, 코비!
+내 컴퓨터에서 Python이 돌아가요.
+% python day02/hello.py
+zsh: command not found: python
+
+# ↑ 맥에 설치한 Python의 명령 이름은 python3예요. Windows는 python으로 입력해요.
+#   Day 3에 가상 환경을 만들면 맥에서도 python 한 단어로 돼요.
+
+# 미션 1 정답 예시 — hello.py에 셋째 줄 print("안녕, 나는 하나야!")를 넣고 실행 (2026-12-24)
+% python3 day02/hello.py
+안녕, 코비!
+내 컴퓨터에서 Python이 돌아가요.
+안녕, 나는 하나야!

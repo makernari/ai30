@@ -1,0 +1,70 @@
+# Day 8 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2
+# 2026-12-24, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 입력값은 명령 뒤 "# 입력:"에 적었어요. 기록으로 남길 때 입력을 미리 넣어 실행해서,
+# 내가 친 글자는 출력에 보이지 않아요. VS Code 터미널에서 직접 치면 "기분 점수(1~10): 7"처럼 같은 줄에 보여요.
+
+$ python day08/colors.py
+['빨강', '주황', '노랑', '초록', '파랑']
+빨강 주황
+파랑
+5
+
+$ python day08/slice.py
+['주황', '노랑']
+['빨강', '주황']
+['초록', '파랑']
+
+$ python day08/change.py
+['분홍', '주황', '노랑', '초록', '파랑', '보라']
+6
+True
+False
+
+$ python day08/more.py
+['빨강', '노랑', '초록', '파랑']
+['노랑', '빨강', '초록', '파랑']
+['하양'] 1
+
+$ python day08/oops.py
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day08/oops.py", line 2, in <module>
+    print(colors[5])
+          ~~~~~~^^^
+IndexError: list index out of range
+
+$ python day08/lucky.py   # 입력: '7'
+기분 점수(1~10): 오늘 행운의 색: 노랑
+- 빨강
+- 주황
+- 노랑
+- 초록
+- 파랑
+
+$ python day08/lucky.py   # 입력: '3'
+기분 점수(1~10): 오늘 행운의 색: 초록
+- 빨강
+- 주황
+- 노랑
+- 초록
+- 파랑
+
+$ python day08/share.py
+내 목록: ['빨강', '노랑', '검정']
+네 목록: ['빨강', '노랑', '검정']
+True
+
+$ python day08/fix.py
+내 목록: ['빨강', '노랑']
+네 목록: ['빨강', '노랑', '검정']
+False
+
+# 퀴즈: a = [1, 2] / b = a / b.append(3) / print(a)의 결과는?
+$ python -c 'a = [1, 2]; b = a; b.append(3); print(a)'
+[1, 2, 3]
+
+# 미션 정답 예시 (2026-12-24, 같은 Python 3.15.2)
+$ python day08/mission_example.py
+하양 보라
+['하늘', '민트']
+원래 목록: ['하양', '하늘', '민트', '살구', '보라']
+오늘 목록: ['하양', '하늘', '민트', '살구', '보라', '금색']
