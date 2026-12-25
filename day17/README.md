@@ -133,7 +133,7 @@ python day17/save.py
 
 - 경로는 어제처럼 **이 파일이 있는 폴더** 기준(`Path(__file__).parent`)이에요.
 - `s`가 빠진 `json.dump(값, f, ...)`는 JSON 글자로 바꿔 **파일에 바로** 써 줘요.
-- `encoding="utf-8"`은 어제처럼 **늘 적어요**. 운영 체제나 Python 버전이 달라도 같은 결과를 보려는 약속이에요.
+- `encoding="utf-8"`은 어제처럼 **늘 적어요**. 운영 체제나 Python 버전이 달라도 같은 결과를 보려는 약속이에요. Python 3.15부터는 기본이 UTF-8이지만, 3.14 이하의 Windows에서는 빼면 한글이 깨져요(Day 16 README의 버전 표 참고).
 
 편집기에서 `day17/fortunes.json`을 열면 이렇게 보여요.
 
