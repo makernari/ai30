@@ -15,9 +15,10 @@
 1. **Python**: 주소창에 `python.org/downloads` → 맨 위 **Download Python install manager** → 받은 파일 더블클릭 → **Install**
    (Microsoft Store에서 `Python install manager`를 찾아 설치해도 같아요)
 2. 시작 메뉴에서 **터미널**을 열고 `python` 입력 → 최신 Python을 받아 설치해요. 질문이 나오면 `Y`(PATH에 추가할지 묻는 질문도 `Y`)
-3. 터미널을 닫았다가 다시 열고 `python --version` → `Python 3.15` 또는 더 큰 숫자가 나오면 성공
-4. **Git**: `git-scm.com` → Windows 설치 페이지에서 **64-bit Git for Windows Setup** → 처음 골라진 그대로 **Next** … **Install** → **Finish**
-5. **VS Code**: `code.visualstudio.com` → **Download for Windows** → 동의 → 추가 작업 선택에서 **PATH에 추가**가 체크돼 있는지 확인 → 설치 → 마침
+3. 설치가 끝나면 `>>>` 가 보이는 Python 화면이 바로 켜져요. `exit()`를 입력하고 Enter를 눌러 빠져나오세요
+4. 터미널을 닫았다가 다시 열고 `python --version` → `Python 3.15` 또는 더 큰 숫자가 나오면 성공
+5. **Git**: `git-scm.com` → Windows 설치 페이지에서 **64-bit Git for Windows Setup** → 처음 골라진 그대로 **Next** … **Install** → **Finish**
+6. **VS Code**: `code.visualstudio.com` → **Download for Windows** → 동의 → 추가 작업 선택에서 **PATH에 추가**가 체크돼 있는지 확인 → 설치 → 마침
 
 ### macOS
 
@@ -64,6 +65,8 @@ print("내 컴퓨터에서 Python이 돌아가요.")
 ```
 
 긴 명령은 VS Code가 Python에게 "이 파일을 실행해 줘"라고 대신 입력해 준 거예요. 저장하지 않고 실행하면 고치기 전 코드가 돌아가니, 실행 전에는 늘 저장해요.
+
+긴 줄의 앞부분(Python이 있는 곳)과 VS Code 오른쪽 아래의 Python 표시는 설치한 방법에 따라 영상과 달라도 괜찮아요.
 
 ## 4. 일부러 틀려 보기 — command not found
 
