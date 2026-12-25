@@ -1,0 +1,61 @@
+# Day 17 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 입력값은 명령 뒤 "# 입력:"에 적었어요. 기록으로 남길 때 입력을 미리 넣어 실행해서,
+# 내가 친 글자는 출력에 보이지 않아요. VS Code 터미널에서 직접 치면 "별자리:" 뒤에 같은 줄로 보여요.
+# 날짜(2026-12-25)는 실행한 날이에요. 여러분 화면에는 실행한 날의 날짜가 나와요.
+
+$ mkdir day17
+
+$ python day17/dumps.py
+{"sign": "\ubb3c\ubcd1\uc790\ub9ac", "lucky_number": 7, "ok": true, "warning": null}
+{"sign": "물병자리", "lucky_number": 7, "ok": true, "warning": null}
+{
+  "sign": "물병자리",
+  "lucky_number": 7,
+  "ok": true,
+  "warning": null
+}
+
+$ python day17/loads.py
+<class 'str'> <class 'dict'>
+8
+
+# 일부러 틀려 보기: 작은따옴표로 쓴 글자를 loads
+$ python day17/oops.py
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day17/oops.py", line 4, in <module>
+    json.loads(text)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 374, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+$ python day17/save.py
+저장: fortunes.json
+
+$ python day17/load.py
+<class 'list'> 2
+양자리: 새 출발에 좋은 날 (3)
+물병자리: 작은 도전이 큰 기쁨이 돼요 (7)
+
+$ python day17/history.py   # 입력: '물병자리'
+별자리: 기록 1개, 마지막: {'date': '2026-12-25', 'sign': '물병자리', 'lucky_number': 7}
+
+$ python day17/history.py   # 입력: '양자리'
+별자리: 기록 2개, 마지막: {'date': '2026-12-25', 'sign': '양자리', 'lucky_number': 6}
+
+# 퀴즈: json.dumps([True, None])를 출력하면?
+$ python day17/quiz.py
+[true, null]
+
+# 미션 정답 예시 (2026-12-25, 같은 Python 3.15.2)
+$ python day17/mission_example.py
+{"nickname": "코비", "sign": "물병자리", "lucky_color": "파랑", "lucky_number": 7}
+True 코비

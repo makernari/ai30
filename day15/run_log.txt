@@ -1,0 +1,40 @@
+# Day 15 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2, Pydantic 2.14.4
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 오늘은 입력받는 프로그램이 없어요. Pydantic은 Day 12에 설치한 그대로 써요.
+
+$ mkdir day15
+
+$ python day15/hint.py
+6
+33
+
+$ python day15/optional.py
+코비님, 반가워요!
+모모님(사자자리), 반가워요!
+
+$ python day15/model.py
+sign='물병자리' message='작은 도전이 큰 기쁨이 돼요' lucky_color='파랑' lucky_number=7 warning=None
+8
+
+$ python day15/bad.py
+2 validation errors for Fortune
+lucky_color
+  Field required [type=missing, input_value={'sign': '물병자리', ...lucky_number': '행운'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+lucky_number
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='행운', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing
+
+$ python day15/check.py
+통과: 양자리 3
+탈락: 게자리 1 곳이 잘못됨
+탈락: 사자자리 1 곳이 잘못됨
+
+# 퀴즈: 글자 "12"를 int 칸에 넣고 1을 더하면?
+$ python day15/quiz.py
+13
+
+# 미션 정답 예시 (2026-12-25, 같은 Python 3.15.2)
+$ python day15/mission_example.py
+통과: 물병자리 None
+탈락: ('lucky_number',) int_parsing

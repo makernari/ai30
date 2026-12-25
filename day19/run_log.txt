@@ -1,0 +1,44 @@
+# Day 19 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2, python-dotenv 1.2.4
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김
+# 화면과 이 기록의 키는 전부 연습용 가짜 키(AIzaSy-FAKE-0000-DEMO-KEY-1234)예요. 진짜 키는 여기에 없어요.
+# .env와 .env.example은 day19 폴더 밖, 실습 폴더 맨 위(AI-Dev-30)에 있어요.
+
+$ mkdir day19
+
+$ python day19/env.py
+SHELL: /bin/zsh
+GEMINI_API_KEY: None
+
+$ export GEMINI_API_KEY=AIzaSy-FAKE-0000-DEMO-KEY-1234
+$ python day19/env.py
+SHELL: /bin/zsh
+GEMINI_API_KEY: AIzaSy-FAKE-0000-DEMO-KEY-1234
+$ unset GEMINI_API_KEY
+
+$ python day19/bad.py
+이렇게 코드에 키를 쓰면 안 돼요: AIzaSy...
+
+$ pip install python-dotenv
+Collecting python-dotenv
+  Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Installing collected packages: python-dotenv
+Successfully installed python-dotenv-1.2.4
+
+$ python day19/load.py
+키를 읽었어요: AIzaSy...1234 (30자)
+
+# 일부러 틀려 보기: .env 이름을 잠깐 .env.bak으로 바꾼 뒤 실행 (확인 후 .env로 되돌림)
+$ python day19/load.py
+GEMINI_API_KEY가 없어요. .env 파일을 확인하세요.
+
+# 퀴즈: 없는 이름을 기본값과 함께 찾으면?
+$ python day19/quiz.py
+없음
+
+# 미션 정답 예시 (FORTUNE_NICKNAME 줄을 넣기 전)
+$ python day19/mission_example.py
+GEMINI_API_KEY 있음
+FORTUNE_NICKNAME 없음
+
+$ pip freeze > requirements.txt

@@ -1,0 +1,57 @@
+# Day 18 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2, Pydantic 2.14.4
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (실습 순서대로 다시 실행)
+# 이 기록에는 내 컴퓨터 경로가 나오는 줄이 없어요. 경로를 적을 때는 .../AI-Dev-30/처럼 줄여 적어요.
+# convert.py의 에러 두 줄은 일부러 숨긴 문제 줄(4번째 줄 별자리 빈칸, 5번째 줄 '칠')을 찾아낸 결과예요. 정상이에요.
+
+$ mkdir day18
+
+$ python day18/make_csv.py
+만들었어요: history.csv 5 행
+
+$ python day18/read.py
+{'date': '2026-12-21', 'nickname': '코비', 'sign': '물병자리', 'lucky_number': '7'}
+{'date': '2026-12-22', 'nickname': '모모', 'sign': '사자자리', 'lucky_number': '1'}
+{'date': '2026-12-23', 'nickname': '보리', 'sign': '', 'lucky_number': '5'}
+{'date': '2026-12-24', 'nickname': '코비', 'sign': '물병자리', 'lucky_number': '칠'}
+{'date': '2026-12-25', 'nickname': '하루', 'sign': '양자리', 'lucky_number': '3'}
+
+$ python day18/convert.py
+좋은 행 3개 → history.json
+잘못된 행 2개 → bad_rows.csv
+  4번째 줄: String should have at least 1 character
+  5번째 줄: Input should be a valid integer, unable to parse string as an integer
+
+# convert.py가 만든 .../AI-Dev-30/day18/bad_rows.csv 내용
+line,date,nickname,sign,lucky_number,error
+4,2026-12-23,보리,,5,String should have at least 1 character
+5,2026-12-24,코비,물병자리,칠,"Input should be a valid integer, unable to parse string as an integer"
+
+# convert.py가 만든 .../AI-Dev-30/day18/history.json 내용
+[
+  {
+    "date": "2026-12-21",
+    "nickname": "코비",
+    "sign": "물병자리",
+    "lucky_number": 7
+  },
+  {
+    "date": "2026-12-22",
+    "nickname": "모모",
+    "sign": "사자자리",
+    "lucky_number": 1
+  },
+  {
+    "date": "2026-12-25",
+    "nickname": "하루",
+    "sign": "양자리",
+    "lucky_number": 3
+  }
+]
+
+# 퀴즈: DictReader로 읽은 lucky_number의 자료형은?
+$ python day18/quiz.py
+<class 'str'>
+
+# 미션 정답 예시 (2026-12-25, 같은 Python 3.15.2)
+$ python day18/mission_example.py
+기록 5 행, 별자리 종류 3

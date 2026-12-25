@@ -1,0 +1,59 @@
+# Day 13 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 명령은 모두 AI-Dev-30 폴더(맨 위)에서 실행했어요.
+# 입력값은 명령 뒤 "# 입력:"에 적었어요. 기록으로 남길 때 입력을 미리 넣어 실행해서,
+# 내가 친 글자는 출력에 보이지 않아요. VS Code 터미널에서 직접 치면 "행운의 숫자(1~9):" 같은 질문 뒤에 같은 줄로 보여요.
+
+$ mkdir day13
+
+$ python day13/oops.py
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day13/oops.py", line 1, in <module>
+    number = int("일곱")
+             ~~~^^^^^^^^
+ValueError: invalid literal for int() with base 10: '일곱'
+
+$ python day13/safe.py   # 입력: 칠
+행운의 숫자(1~9): 숫자로 입력해 주세요.
+프로그램은 계속 돌아가요.
+
+$ python day13/safe.py   # 입력: 7
+행운의 숫자(1~9): 행운의 숫자 7, 좋아요!
+프로그램은 계속 돌아가요.
+
+$ python day13/check.py
+물병자리
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day13/check.py", line 10, in <module>
+    print(check_sign("고양이자리"))
+          ~~~~~~~~~~^^^^^^^^^^^^^^
+  File ".../AI-Dev-30/day13/check.py", line 6, in check_sign
+    raise ValueError(f"모르는 별자리: {sign}")
+ValueError: 모르는 별자리: 고양이자리
+
+$ python day13/ask.py   # 입력: 고양이자리 / 물병자리 / 칠 / 물병자리 / 7
+별자리: 다시 입력해 주세요 → 모르는 별자리: 고양이자리
+별자리: 행운의 숫자(1~9): 다시 입력해 주세요 → invalid literal for int() with base 10: '칠'
+별자리: 행운의 숫자(1~9): 물병자리, 행운의 숫자 7
+
+$ python day13/wide.py   # 입력: 7
+행운의 숫자(1~9): 숫자로 입력해 주세요.
+
+$ python day13/narrow.py   # 입력: 7
+행운의 숫자(1~9): Traceback (most recent call last):
+  File ".../AI-Dev-30/day13/narrow.py", line 7, in <module>
+    print(f"행운의 숫자 {numbr}")
+                         ^^^^^
+NameError: name 'numbr' is not defined. Did you mean: 'number'?
+
+# 퀴즈: try 안에서 A 출력 → int("3.5") → B 출력, except ValueError에서 C, 맨 아래 D
+$ python day13/quiz.py
+A
+C
+D
+
+# 미션 정답 예시 (2026-12-25, 같은 Python 3.15.2)
+$ python day13/mission_example.py   # 입력: 11 / 열 / 8
+기분 점수(1~10): 다시! → 1부터 10까지만 돼요
+기분 점수(1~10): 다시! → invalid literal for int() with base 10: '열'
+기분 점수(1~10): 점수: 8

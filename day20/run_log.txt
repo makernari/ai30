@@ -1,0 +1,271 @@
+# Day 20 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), git 2.53.0
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# git 메시지는 macOS 한국어 설정이라 한국어로 나와요. 영어로 나와도 뜻은 같아요.
+# 이름·이메일(kobi, kobi@example.com)은 예시예요. 여러분은 내 이름과 이메일로 설정하세요.
+# 해시(커밋마다 붙는 7글자 번호)는 실행할 때마다 달라져요. 이 기록은 영상 화면을 찍은 뒤 깨끗한 복사본에서
+# 같은 순서로 따로 다시 실행한 것이라 해시가 영상(2b84367, 233c693, 9dc2d4d, 4767c01)과 다르고, 나머지 글자는 같아요. 여러분의 해시도 당연히 달라요.
+# 실행 순서: notes.md(Day 20 기록 시작)를 만든 뒤 커밋하고, 한 줄을 더한 notes2.md 모양으로 고친 뒤 diff · 커밋했어요.
+# git init의 "다시 초기화했습니다"는 git 한국어 번역 문구예요. 처음 만들 때도 이렇게 나와요.
+
+$ mkdir day20
+$ git --version
+git version 2.53.0
+$ git config --global user.name "kobi"
+
+$ git config --global user.email "kobi@example.com"
+
+$ git config --global init.defaultBranch main
+
+$ git config --global --list
+user.name=kobi
+user.email=kobi@example.com
+init.defaultbranch=main
+$ git init
+.../AI-Dev-30/.git/ 안의 빈 깃 저장소를 다시 초기화했습니다
+$ git status
+현재 브랜치 main
+
+아직 커밋이 없습니다
+
+추적하지 않는 파일:
+  (커밋할 사항에 포함하려면 "git add <파일>..."을 사용하십시오)
+	.env.example
+	.gitignore
+	day02/
+	day03/
+	day04/
+	day05/
+	day06/
+	day07/
+	day08/
+	day09/
+	day10/
+	day11/
+	day12/
+	day13/
+	day14/
+	day15/
+	day16/
+	day17/
+	day18/
+	day19/
+	requirements.txt
+
+커밋할 사항을 추가하지 않았지만 추적하지 않는 파일이 있습니다 (추적하려면 "git
+add"를 사용하십시오)
+$ git add .gitignore
+
+$ git status
+현재 브랜치 main
+
+아직 커밋이 없습니다
+
+커밋할 변경 사항:
+  (스테이지 해제하려면 "git rm --cached <파일>..."을 사용하십시오)
+	새 파일:       .gitignore
+
+추적하지 않는 파일:
+  (커밋할 사항에 포함하려면 "git add <파일>..."을 사용하십시오)
+	.env.example
+	day02/
+	day03/
+	day04/
+	day05/
+	day06/
+	day07/
+	day08/
+	day09/
+	day10/
+	day11/
+	day12/
+	day13/
+	day14/
+	day15/
+	day16/
+	day17/
+	day18/
+	day19/
+	requirements.txt
+$ git commit -m "첫 커밋: .gitignore 추가"
+[main (최상위-커밋) 3a746da] 첫 커밋: .gitignore 추가
+ 1 file changed, 3 insertions(+)
+ create mode 100644 .gitignore
+$ git add .
+
+$ git commit -m "Day 2~19 실습 코드"
+[main 9556a55] Day 2~19 실습 코드
+ 123 files changed, 876 insertions(+)
+ create mode 100644 .env.example
+ create mode 100644 day02/hello.py
+ create mode 100644 day03/check_env.py
+ create mode 100644 day04/card.py
+ create mode 100644 day04/oops.py
+ create mode 100644 day04/oops2.py
+ create mode 100644 day04/profile.py
+ create mode 100644 day05/convert.py
+ create mode 100644 day05/mission.py
+ create mode 100644 day05/more.py
+ create mode 100644 day05/oops.py
+ create mode 100644 day05/oops2.py
+ create mode 100644 day05/ops.py
+ create mode 100644 day05/price.py
+ create mode 100644 day05/sale.py
+ create mode 100644 day06/ask.py
+ create mode 100644 day06/count.py
+ create mode 100644 day06/greet.py
+ create mode 100644 day06/hello.py
+ create mode 100644 day06/mission.py
+ create mode 100644 day06/mood.py
+ create mode 100644 day06/oops.py
+ create mode 100644 day06/oops2.py
+ create mode 100644 day07/ask.py
+ create mode 100644 day07/countdown.py
+ create mode 100644 day07/logs.py
+ create mode 100644 day07/logs2.py
+ create mode 100644 day07/mission.py
+ create mode 100644 day07/oops.py
+ create mode 100644 day07/scores.py
+ create mode 100644 day07/signs.py
+ create mode 100644 day08/change.py
+ create mode 100644 day08/colors.py
+ create mode 100644 day08/fix.py
+ create mode 100644 day08/lucky.py
+ create mode 100644 day08/mission.py
+ create mode 100644 day08/more.py
+ create mode 100644 day08/oops.py
+ create mode 100644 day08/share.py
+ create mode 100644 day08/slice.py
+ create mode 100644 day09/card.py
+ create mode 100644 day09/cards.py
+ create mode 100644 day09/change.py
+ create mode 100644 day09/fortune.py
+ create mode 100644 day09/get.py
+ create mode 100644 day09/loop.py
+ create mode 100644 day09/mission.py
+ create mode 100644 day09/nested.py
+ create mode 100644 day09/oops.py
+ create mode 100644 day10/clean.py
+ create mode 100644 day10/comp.py
+ create mode 100644 day10/mission.py
+ create mode 100644 day10/oops.py
+ create mode 100644 day10/pair.py
+ create mode 100644 day10/tidy.py
+ create mode 100644 day10/unique.py
+ create mode 100644 day11/back.py
+ create mode 100644 day11/default.py
+ create mode 100644 day11/fake.py
+ create mode 100644 day11/greet.py
+ create mode 100644 day11/mission.py
+ create mode 100644 day11/oops.py
+ create mode 100644 day11/quiz.py
+ create mode 100644 day12/check.py
+ create mode 100644 day12/fortune.py
+ create mode 100644 day12/main.py
+ create mode 100644 day12/main2.py
+ create mode 100644 day12/mission.py
+ create mode 100644 day12/oops.py
+ create mode 100644 day12/quiz.py
+ create mode 100644 day13/ask.py
+ create mode 100644 day13/check.py
+ create mode 100644 day13/narrow.py
+ create mode 100644 day13/oops.py
+ create mode 100644 day13/quiz.py
+ create mode 100644 day13/safe.py
+ create mode 100644 day13/wide.py
+ create mode 100644 day14/card.py
+ create mode 100644 day14/data.py
+ create mode 100644 day14/method.py
+ create mode 100644 day14/mission.py
+ create mode 100644 day14/oops.py
+ create mode 100644 day14/quiz.py
+ create mode 100644 day15/bad.py
+ create mode 100644 day15/check.py
+ create mode 100644 day15/hint.py
+ create mode 100644 day15/mission.py
+ create mode 100644 day15/model.py
+ create mode 100644 day15/optional.py
+ create mode 100644 day15/quiz.py
+ create mode 100644 day16/fortune_log.txt
+ create mode 100644 day16/mission.py
+ create mode 100644 day16/notes.txt
+ create mode 100644 day16/quiz.py
+ create mode 100644 day16/read.py
+ create mode 100644 day16/save.py
+ create mode 100644 day16/today.txt
+ create mode 100644 day16/where.py
+ create mode 100644 day16/write.py
+ create mode 100644 day17/dumps.py
+ create mode 100644 day17/fortunes.json
+ create mode 100644 day17/history.json
+ create mode 100644 day17/history.py
+ create mode 100644 day17/load.py
+ create mode 100644 day17/loads.py
+ create mode 100644 day17/mission.py
+ create mode 100644 day17/oops.py
+ create mode 100644 day17/quiz.py
+ create mode 100644 day17/save.py
+ create mode 100644 day18/bad_rows.csv
+ create mode 100644 day18/convert.py
+ create mode 100644 day18/history.csv
+ create mode 100644 day18/history.json
+ create mode 100644 day18/make_csv.py
+ create mode 100644 day18/mission.py
+ create mode 100644 day18/quiz.py
+ create mode 100644 day18/read.py
+ create mode 100644 day19/bad.py
+ create mode 100644 day19/env.py
+ create mode 100644 day19/load.py
+ create mode 100644 day19/mission.py
+ create mode 100644 day19/quiz.py
+ create mode 100644 requirements.txt
+$ git log --oneline
+9556a55 Day 2~19 실습 코드
+3a746da 첫 커밋: .gitignore 추가
+$ git status
+현재 브랜치 main
+추적하지 않는 파일:
+  (커밋할 사항에 포함하려면 "git add <파일>..."을 사용하십시오)
+	day20/
+
+커밋할 사항을 추가하지 않았지만 추적하지 않는 파일이 있습니다 (추적하려면 "git
+add"를 사용하십시오)
+$ git add day20/notes.md
+
+$ git commit -m "Day 20 기록 시작"
+[main 84dfc54] Day 20 기록 시작
+ 1 file changed, 3 insertions(+)
+ create mode 100644 day20/notes.md
+$ git status
+현재 브랜치 main
+커밋하도록 정하지 않은 변경 사항:
+  (무엇을 커밋할지 바꾸려면 "git add <파일>..."을 사용하십시오)
+  (use "git restore <file>..." to discard changes in working directory)
+	수정함:        day20/notes.md
+
+커밋할 변경 사항을 추가하지 않았습니다 ("git add" 및/또는 "git commit -a"를
+사용하십시오)
+$ git diff
+diff --git a/day20/notes.md b/day20/notes.md
+index f122797..f9b0c6f 100644
+--- a/day20/notes.md
++++ b/day20/notes.md
+@@ -1,3 +1,4 @@
+ # AI 오늘의 운세 만들기 기록
+ 
+ - Day 20: Git 저장소 시작
++- 다음: GitHub에 올리기(Day 21)
+$ git add .
+
+$ git status
+현재 브랜치 main
+커밋할 변경 사항:
+  (use "git restore --staged <file>..." to unstage)
+	수정함:        day20/notes.md
+$ git commit -m "다음 할 일 추가"
+[main ffda254] 다음 할 일 추가
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+ffda254 다음 할 일 추가
+84dfc54 Day 20 기록 시작
+9556a55 Day 2~19 실습 코드
+3a746da 첫 커밋: .gitignore 추가

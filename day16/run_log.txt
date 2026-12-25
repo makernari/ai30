@@ -1,0 +1,50 @@
+# Day 16 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), Python 3.15.2
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김 (내 컴퓨터 경로는 .../로 줄임)
+# 입력값은 명령 뒤 "# 입력:"에 적었어요. 기록으로 남길 때 입력을 미리 넣어 실행해서,
+# 내가 친 글자는 출력에 보이지 않아요. VS Code 터미널에서 직접 치면 "별자리:" 뒤에 같은 줄로 보여요.
+# 날짜(2026-12-25)는 실행한 날이에요. 여러분 화면에는 실행한 날의 날짜가 나와요.
+
+$ mkdir day16
+
+$ python day16/where.py
+지금 터미널 위치(작업 폴더):
+.../AI-Dev-30
+이 파일이 있는 폴더:
+.../AI-Dev-30/day16
+상대 경로 day16/today.txt의 절대 경로:
+.../AI-Dev-30/day16/today.txt
+
+$ python day16/write.py
+저장했어요: day16/today.txt
+
+$ python day16/read.py
+물병자리: 작은 도전이 큰 기쁨이 돼요
+
+True .txt today.txt
+
+# 일부러 틀려 보기: day16 폴더 안으로 들어가서 write.py 실행
+$ cd day16
+$ python write.py
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day16/write.py", line 4, in <module>
+    with open(path, "w", encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'day16/today.txt'
+$ cd ..
+
+$ python day16/save.py   # 입력: '물병자리'
+별자리: 기록 1줄
+2026-12-25 물병자리 작은 행운이 찾아와요
+
+$ python day16/save.py   # 입력: '양자리'
+별자리: 기록 2줄
+2026-12-25 물병자리 작은 행운이 찾아와요
+2026-12-25 양자리 작은 행운이 찾아와요
+
+# 퀴즈: Path("day16") / "logs" / "today.txt"를 출력하면?
+$ python day16/quiz.py
+day16/logs/today.txt
+
+# 미션 정답 예시 (2026-12-25, 같은 Python 3.15.2)
+$ python day16/mission_example.py
+['양자리', '게자리', '물병자리']
