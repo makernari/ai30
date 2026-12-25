@@ -1,0 +1,66 @@
+# Day 24 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김(폴더 경로만 줄임)
+# 영상에서는 브라우저 개발자 도구로 본 응답을, 여기에는 같은 주소를 터미널의 curl로 받아 상태 코드와 개수만 적었어요.
+# curl 줄은 오늘 실습에 필요 없으니 따라 치지 않아도 괜찮아요. list는 글 목록, dict는 글 하나(또는 빈 중괄호)예요.
+# 커밋 해시(76dc96d)는 실행할 때마다 달라요.
+
+$ mkdir day24
+
+# 연습용 API 응답 읽기: 상태 코드와 개수
+$ for u in posts posts/1 'posts?userId=1' posts/9999; do curl -s -o /tmp/d24.json -w "GET /$u → %{http_code}  " "https://jsonplaceholder.typicode.com/$u"; python -c "import json; d=json.load(open('/tmp/d24.json')); print(type(d).__name__, len(d))"; done
+GET /posts → 200  list 100
+GET /posts/1 → 200  dict 4
+GET /posts?userId=1 → 200  list 10
+GET /posts/9999 → 404  dict 0
+
+# 상태 코드의 공식 이름
+$ python day24/status.py
+200 OK
+201 Created
+400 Bad Request
+404 Not Found
+429 Too Many Requests
+500 Internal Server Error
+
+# 도장 분류하기
+$ python day24/kind.py
+200 성공 | 잠시 뒤 다시: False
+404 요청을 고쳐야 함 | 잠시 뒤 다시: False
+429 요청을 고쳐야 함 | 잠시 뒤 다시: True
+500 서버 쪽 문제 | 잠시 뒤 다시: True
+
+# 일부러 틀려 보기: 없는 상태 코드 999
+$ python day24/oops.py
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day24/oops.py", line 3, in <module>
+    print(HTTPStatus(999).phrase)
+          ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/enum.py", line 733, in __call__
+    return cls.__new__(cls, value)
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/enum.py", line 1222, in __new__
+    raise ve_exc
+ValueError: 999 is not a valid HTTPStatus
+(종료 코드 1)
+
+# 퀴즈: 429가 왔다면?
+$ python day24/quiz.py
+요청을 고쳐야 함 True
+
+# 미션 정답 예시
+$ python day24/mission_example.py
+204 No Content → 성공
+401 Unauthorized → 요청을 고쳐야 함
+403 Forbidden → 요청을 고쳐야 함
+503 Service Unavailable → 서버 쪽 문제
+
+# 오늘 파일을 커밋으로 기록 (내 실습 폴더에서는 미션 파일 이름이 mission.py. notes.md를 만들었다면 파일이 하나 더 많아요)
+$ git add day24
+$ git commit -m "Day 24: 상태 코드 읽기"
+[main 76dc96d] Day 24: 상태 코드 읽기
+ 5 files changed, 30 insertions(+)
+ create mode 100644 day24/kind.py
+ create mode 100644 day24/mission.py
+ create mode 100644 day24/oops.py
+ create mode 100644 day24/quiz.py
+ create mode 100644 day24/status.py

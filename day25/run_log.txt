@@ -1,0 +1,116 @@
+# Day 25 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2, requests 2.34.2, httpx 0.29.0
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김(폴더 경로만 줄임)
+# Gemini 기록은 .env에 연습용 가짜 키를 둔 채 부른 결과예요. 진짜 키는 여기에 없고, 진짜 키로 받은 답도 싣지 않았어요.
+
+$ mkdir day25
+
+# 설치 (긴 출력은 줄이고 마지막 줄만)
+$ pip install requests httpx
+Successfully installed anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 requests-2.34.2 urllib3-2.8.1
+$ pip show requests httpx | grep -E "^(Name|Version)"
+Name: requests
+Version: 2.34.2
+Name: httpx
+Version: 0.29.0
+
+# 첫 요청
+$ python day25/get_requests.py
+상태 코드: 200
+본문 형식: application/json; charset=utf-8
+dict | 제목: sunt aut facere repe
+$ python day25/get_httpx.py
+상태 코드: 200
+본문 형식: application/json; charset=utf-8
+dict | 제목: sunt aut facere repe
+
+# 일부러 틀려 보기: 없는 글을 그냥 읽기
+$ python day25/oops.py
+상태 코드: 404
+Traceback (most recent call last):
+  File ".../AI-Dev-30/day25/oops.py", line 6, in <module>
+    print("제목:", data["title"])
+                   ~~~~^^^^^^^^^
+KeyError: 'title'
+(종료 코드 1)
+
+# 도장 먼저 검사하기
+$ python day25/check.py
+1 성공: sunt aut facere repe
+9999 실패: 상태 코드 404
+
+# 조건 붙이기와 Pydantic 검사
+$ python day25/posts.py
+보낸 주소: https://jsonplaceholder.typicode.com/posts?userId=1
+10 개 | 첫 글 번호: 1
+
+# 픽스처: 저장해 두고 인터넷 없이 읽기
+$ python day25/save.py
+저장: post_1.json
+$ cat day25/fixtures/post_1.json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+}
+$ python day25/offline.py
+인터넷 없이 읽음: 1 sunt aut facere repe
+
+# POST 보내 보기 (연습용 서버는 받는 척만 해요)
+$ python day25/post_demo.py
+상태 코드: 201
+{'title': '오늘의 운세', 'body': '작은 도전이 큰 기쁨이 돼요', 'userId': 1, 'id': 101}
+
+# Gemini에 첫 질문: 가짜 키(AIzaSy-FAKE-0000-DEMO-KEY-1234)로 실행한 결과
+$ python day25/ask_gemini.py
+상태 코드: 400
+요청이 실패했어요. 키와 주소를 확인하세요.
+(종료 코드 1)
+
+# 퀴즈: 없는 글 9999를 읽으면?
+$ python day25/quiz.py
+404 {}
+
+# 미션 정답 예시 (내 실습 폴더에서는 파일 이름이 mission.py)
+$ python day25/mission_example.py
+5 개 | 첫 댓글 번호: 1
+
+# 설치 목록 고치기
+$ pip freeze > requirements.txt
+$ cat requirements.txt
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.22
+pydantic==2.14.4
+pydantic_core==2.50.5
+python-dotenv==1.2.4
+requests==2.34.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+
+# 오늘 파일을 커밋으로 기록한 뒤, 커밋에 담긴 것 확인 (git show는 확인용이라 따라 치지 않아도 돼요. 해시는 사람마다 달라요)
+$ git add day25 requirements.txt
+$ git commit -m "Day 25: 파이썬으로 API 호출"
+$ git show --stat --format='%h %s'
+e0bf0c0 Day 25: 파이썬으로 API 호출
+
+ day25/ask_gemini.py        | 20 ++++++++++++++++++++
+ day25/check.py             | 10 ++++++++++
+ day25/fixtures/post_1.json |  6 ++++++
+ day25/get_httpx.py         |  8 ++++++++
+ day25/get_requests.py      |  8 ++++++++
+ day25/mission.py           |  7 +++++++
+ day25/offline.py           |  7 +++++++
+ day25/oops.py              |  6 ++++++
+ day25/post_demo.py         |  7 +++++++
+ day25/posts.py             | 15 +++++++++++++++
+ day25/quiz.py              |  4 ++++
+ day25/save.py              | 12 ++++++++++++
+ requirements.txt           |  9 +++++++++
+ 13 files changed, 119 insertions(+)

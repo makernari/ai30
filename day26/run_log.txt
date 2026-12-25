@@ -1,0 +1,71 @@
+# Day 26 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2, httpx 0.29.0
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김(oops.py 경고 줄 앞의 파이썬 설치 경로만 ...으로 줄임)
+# 걸린 시간은 영상 화면에 나온 값이에요. three_posts.py는 인터넷에서 받아 오기 때문에 컴퓨터와 인터넷 상태마다 달라요.
+
+$ mkdir day26
+
+# 하나씩 기다리기: 보통 함수와 time.sleep(1)
+$ python day26/one_by_one.py
+양자리 운세 완성
+게자리 운세 완성
+물병자리 운세 완성
+걸린 시간: 3.0초
+
+# async와 await를 붙였지만 for 안에서 하나씩 기다리기
+$ python day26/await_each.py
+양자리 운세 완성
+게자리 운세 완성
+물병자리 운세 완성
+걸린 시간: 3.0초
+
+# asyncio.gather로 함께 기다리기
+$ python day26/together.py
+양자리 운세 완성
+게자리 운세 완성
+물병자리 운세 완성
+걸린 시간: 1.0초
+
+# 일부러 틀려 보기: await 빼먹기 (0x… 숫자는 실행할 때마다 달라요)
+$ python day26/oops.py
+<coroutine object draw at 0x10a29eb50>
+.../python3.15/asyncio/events.py:94: RuntimeWarning: coroutine 'draw' was never awaited
+  self._context.run(self._callback, *self._args)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+
+# 함정: async 안에서 time.sleep(1)을 쓰면 gather를 써도 3초
+$ python day26/block.py
+3 개 완성
+걸린 시간: 3.0초
+
+# [추가] 연습용 서버에서 글 세 건을 함께 받기 (걸린 시간은 컴퓨터마다 달라요)
+$ python day26/three_posts.py
+받은 글 번호: [1, 2, 3]
+걸린 시간: 0.2초
+
+# 퀴즈: 1초 둘과 2초 하나를 함께 기다리면?
+$ python day26/quiz.py
+걸린 시간: 2.0초
+
+# 미션 ② 정답 예시 (내 실습 폴더에서는 파일 이름이 mission.py)
+$ python day26/mission_example.py
+5 개 완성
+걸린 시간: 1.0초
+
+# 미션 ③ block.py의 time.sleep(1)을 await asyncio.sleep(1)로 고친 뒤 (영상에는 나오지 않아요)
+$ python day26/block.py
+3 개 완성
+걸린 시간: 1.0초
+
+# 오늘 파일을 커밋으로 기록 (해시는 사람마다 달라요)
+$ git add day26
+$ git commit -m "Day 26: 비동기로 함께 기다리기"
+[main 23f9232] Day 26: 비동기로 함께 기다리기
+ 8 files changed, 111 insertions(+)
+ create mode 100644 day26/await_each.py
+ create mode 100644 day26/block.py
+ create mode 100644 day26/mission.py
+ create mode 100644 day26/one_by_one.py
+ create mode 100644 day26/oops.py
+ create mode 100644 day26/quiz.py
+ create mode 100644 day26/three_posts.py
+ create mode 100644 day26/together.py

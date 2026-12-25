@@ -1,0 +1,165 @@
+# Day 21 실행 기록 — macOS, VS Code 터미널, 실습 폴더 AI-Dev-30(.venv 켬), git 2.53.0
+# 2026-12-25, 강의를 만들 때 GitHub의 비공개 연습 저장소로 실제로 실행한 결과를 영상 화면에서 그대로 옮김
+# 계정 이름 kobi는 예시예요. 여러분 화면에는 내 GitHub 아이디가 나와요.
+# git 메시지는 macOS 한국어 설정이라 한국어로 나와요(번역이 없는 줄은 영어 그대로). 영어로 나와도 뜻은 같아요.
+# 해시(커밋마다 붙는 7글자 번호)와 오브젝트 개수·크기·속도는 사람마다, 실행할 때마다 달라요.
+
+## 1. 시작 확인
+$ git status
+현재 브랜치 main
+커밋할 사항 없음, 작업 폴더 깨끗함
+
+## 2. GitHub 화면: 오른쪽 위 + → New repository
+#   Repository name: ai-dev-30 / Private
+#   Add README: Off / No .gitignore / No license / 해시 알고리즘 SHA-1(기본값) → Create repository
+
+## 3. 원격 저장소 연결
+$ git remote -v
+$ git remote add origin https://github.com/kobi/ai-dev-30.git
+$ git remote -v
+origin	https://github.com/kobi/ai-dev-30.git (fetch)
+origin	https://github.com/kobi/ai-dev-30.git (push)
+
+## 4. 첫 push
+$ git push -u origin main
+오브젝트 나열하는 중: 154, 완료.
+오브젝트 개수 세는 중: 100% (154/154), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (136/136), 완료.
+오브젝트 쓰는 중: 100% (154/154), 22.79 KiB | 4.56 MiB/s, 완료.
+Total 154 (delta 8), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (8/8), done.
+remote:
+remote: Create a pull request for 'main' on GitHub by visiting:
+remote:      https://github.com/kobi/ai-dev-30/pull/new/main
+remote:
+To https://github.com/kobi/ai-dev-30.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+## 5. 커밋과 push는 달라요 (day20/notes.md에 한 줄을 더한 뒤. 퀴즈 확인도 이 화면)
+$ git add day20/notes.md
+$ git commit -m "Day 21 기록 추가"
+[main e9867e5] Day 21 기록 추가
+ 1 file changed, 1 insertion(+)
+$ git status
+현재 브랜치 main
+브랜치가 'origin/main'보다 1개 커밋만큼 앞에 있습니다.
+  (로컬에 있는 커밋을 제출하려면 "git push"를 사용하십시오)
+
+커밋할 사항 없음, 작업 폴더 깨끗함
+$ git push
+오브젝트 나열하는 중: 7, 완료.
+오브젝트 개수 세는 중: 100% (7/7), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (3/3), 완료.
+오브젝트 쓰는 중: 100% (4/4), 397 bytes | 397.00 KiB/s, 완료.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/kobi/ai-dev-30.git
+   4767c01..e9867e5  main -> main
+$ git status
+현재 브랜치 main
+브랜치가 'origin/main'에 맞게 업데이트된 상태입니다.
+
+커밋할 사항 없음, 작업 폴더 깨끗함
+
+## 6. 브랜치 만들기
+$ git branch
+* main
+$ git switch -c day21-readme
+새로 만든 'day21-readme' 브랜치로 전환합니다
+$ git branch
+* day21-readme
+  main
+
+## 7. README.md 쓰고 커밋 (맨 위 폴더, README_example.md와 같은 내용)
+$ git status
+현재 브랜치 day21-readme
+추적하지 않는 파일:
+  (커밋할 사항에 포함하려면 "git add <파일>..."을 사용하십시오)
+	README.md
+
+커밋할 사항을 추가하지 않았지만 추적하지 않는 파일이 있습니다 (추적하려면 "git
+add"를 사용하십시오)
+$ git add README.md
+$ git commit -m "README 추가: 프로젝트 소개"
+[day21-readme 77a6248] README 추가: 프로젝트 소개
+ 1 file changed, 6 insertions(+)
+ create mode 100644 README.md
+
+## 8. 일부러 틀려 보기: 새 브랜치에서 그냥 git push
+$ git push
+fatal: The current branch day21-readme has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin day21-readme
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+$ git push -u origin day21-readme
+오브젝트 나열하는 중: 4, 완료.
+오브젝트 개수 세는 중: 100% (4/4), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (3/3), 완료.
+오브젝트 쓰는 중: 100% (3/3), 476 bytes | 476.00 KiB/s, 완료.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote:
+remote: Create a pull request for 'day21-readme' on GitHub by visiting:
+remote:      https://github.com/kobi/ai-dev-30/pull/new/day21-readme
+remote:
+To https://github.com/kobi/ai-dev-30.git
+ * [new branch]      day21-readme -> day21-readme
+branch 'day21-readme' set up to track 'origin/day21-readme'.
+
+## 9. GitHub 화면: Pull Request 만들고 병합
+#   Compare & pull request → base: main ← compare: day21-readme
+#   제목: README 추가: 프로젝트 소개 / 설명: 저장소 첫 화면에 보일 소개 글을 추가했어요.
+#   Create pull request → Files changed에서 바뀐 여섯 줄 확인
+#   Merge pull request → Confirm merge(커밋 메시지: Merge pull request #1 from kobi/day21-readme) → Delete branch
+
+## 10. main으로 돌아오면 README.md가 아직 없음 → pull
+$ git switch main
+'main' 브랜치로 전환합니다
+브랜치가 'origin/main'에 맞게 업데이트된 상태입니다.
+$ ls
+day02			day09			day16
+day03			day10			day17
+day04			day11			day18
+day05			day12			day19
+day06			day13			day20
+day07			day14			requirements.txt
+day08			day15
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+오브젝트 묶음 푸는 중: 100% (1/1), 959 bytes | 959.00 KiB/s, 완료.
+https://github.com/kobi/ai-dev-30 URL에서
+   e9867e5..2dcc3ed  main       -> origin/main
+업데이트 중 e9867e5..2dcc3ed
+Fast-forward
+ README.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ create mode 100644 README.md
+$ ls
+day02			day09			day16
+day03			day10			day17
+day04			day11			day18
+day05			day12			day19
+day06			day13			day20
+day07			day14			README.md
+day08			day15			requirements.txt
+
+## 11. 병합 커밋 확인 · 다 쓴 브랜치 지우기
+$ git log --oneline --graph -4
+*   2dcc3ed (HEAD -> main, origin/main, origin/HEAD) Merge pull request #1 from kobi/day21-readme
+|\
+| * 77a6248 (origin/day21-readme) README 추가: 프로젝트 소개
+|/
+* e9867e5 Day 21 기록 추가
+* 4767c01 다음 할 일 추가
+$ git branch -d day21-readme
+day21-readme 브랜치 삭제 (과거 77a6248).
