@@ -3,7 +3,7 @@ import time
 import httpx
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-MODEL = "gemini-helium"
+MODEL = "gemini-3.5-flash-lite"
 RETRY_STATUS = {429, 500, 503}
 MAX_TRIES = 3
 SCHEMA = {

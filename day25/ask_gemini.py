@@ -9,7 +9,7 @@ if not key:
 
 url = "https://generativelanguage.googleapis.com/v1beta/interactions"
 headers = {"x-goog-api-key": key}
-letter = {"model": "gemini-helium", "input": "물병자리의 오늘 운세를 한 문장으로 알려 줘."}
+letter = {"model": "gemini-3.5-flash-lite", "input": "물병자리의 오늘 운세를 한 문장으로 알려 줘."}
 
 response = httpx.post(url, headers=headers, json=letter, timeout=30)
 print("상태 코드:", response.status_code)

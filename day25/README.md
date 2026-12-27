@@ -230,7 +230,7 @@ if not key:
 
 url = "https://generativelanguage.googleapis.com/v1beta/interactions"
 headers = {"x-goog-api-key": key}
-letter = {"model": "gemini-helium", "input": "물병자리의 오늘 운세를 한 문장으로 알려 줘."}
+letter = {"model": "gemini-3.5-flash-lite", "input": "물병자리의 오늘 운세를 한 문장으로 알려 줘."}
 
 response = httpx.post(url, headers=headers, json=letter, timeout=30)
 print("상태 코드:", response.status_code)
@@ -248,7 +248,7 @@ for step in response.json()["steps"]:
 | 헤더 | `x-goog-api-key`에 키. 주소에는 넣지 않아요 |
 | 본문 | `model`과 `input` 두 칸 |
 
-깊이 생각한 뒤 답하는 모델이라 늦을 수 있어서 `timeout=30`으로 넉넉히 줬어요.
+가볍고 빠른 모델이에요. 그래도 사람이 몰리면 늦을 수 있어서 `timeout=30`으로 넉넉히 줬어요.
 
 ### 가짜 키면 400
 
@@ -271,7 +271,7 @@ for step in response.json()["steps"]:
 
 - **데이터**: 무료 등급에 보낸 내용과 받은 답은 Google의 서비스 개선에 쓰일 수 있고, 사람이 읽어 볼 수도 있어요. 이름 · 생년월일 같은 개인정보나 회사 자료는 넣지 마세요. ([약관](https://aistudio.google.com/docs/terms))
 - **한도**: 넘으면 `429`가 와요. 한도는 키가 아니라 **프로젝트 단위**라, 같은 프로젝트에서 키를 더 만들어도 늘지 않아요. 내 한도 숫자는 AI Studio에서 확인해요. ([한도 안내](https://aistudio.google.com/docs/rate-limits))
-- **모델 이름**: `gemini-helium`은 2026-12-25에 확인한 이름이에요. 바뀔 수 있으니 안 되면 [모델 문서](https://aistudio.google.com/docs/models)를 봐요.
+- **모델 이름**: `gemini-3.5-flash-lite`는 2026-12-27에 확인한 이름이에요. 바뀔 수 있으니 안 되면 [모델 문서](https://aistudio.google.com/docs/models)를 봐요.
 
 ## 9. 퀴즈
 

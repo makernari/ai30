@@ -67,7 +67,7 @@ import time
 import httpx
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-MODEL = "gemini-helium"
+MODEL = "gemini-3.5-flash-lite"
 RETRY_STATUS = {429, 500, 503}
 MAX_TRIES = 3
 SCHEMA = {
@@ -234,7 +234,7 @@ if __name__ == "__main__":
 3. 날짜 · 별명 · 별자리를 합쳐 `save`로 저장해요.
 4. 네 줄을 출력해요.
 
-`timeout=30`은 답을 깊이 생각하는 모델이라 넉넉히 준 거예요.
+`timeout=30`은 사람이 몰려 답이 늦을 때를 생각해 넉넉히 준 거예요.
 
 ## 7. 먼저 도움말 — --help
 
