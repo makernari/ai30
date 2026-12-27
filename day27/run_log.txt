@@ -1,0 +1,118 @@
+# Day 27 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2, httpx 0.29.0, pytest 9.2.0
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김(폴더 경로만 줄이고, 화면 너비 때문에 접힌 줄은 폄)
+# run.py 기록은 .env에 연습용 가짜 키를 둔 채 부른 결과예요. 진짜 키는 여기에 없고, 진짜 키로 받은 답도 싣지 않았어요.
+# 테스트에 걸린 시간(in 0.02s 같은 값)은 실행할 때마다 조금씩 달라요.
+
+$ mkdir day27
+
+# 시간 제한: 0.001초와 10초
+$ python day27/timeout.py
+시간 초과: ConnectTimeout
+넉넉히 기다리면: 200
+
+# 가짜 키(AIzaSy-FAKE-0000-DEMO-KEY-1234)로 실행: 400은 다시 가지 않고 바로 실패
+$ python day27/run.py
+실패: 상태 코드 400
+
+# pytest 설치 (긴 출력은 줄이고 마지막 줄만)
+$ pip install pytest
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+$ pytest --version
+pytest 9.2.0
+
+# 테스트 다섯 개
+$ pytest day27 -q
+.....                                                                  [100%]
+5 passed in 0.02s
+$ pytest day27 -v
+============================ test session starts =============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- .../AI-Dev-30/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .../AI-Dev-30
+plugins: anyio-4.16.0
+collected 5 items
+
+day27/test_gemini.py::test_success PASSED                              [ 20%]
+day27/test_gemini.py::test_retry_then_success PASSED                   [ 40%]
+day27/test_gemini.py::test_retry_after_header PASSED                   [ 60%]
+day27/test_gemini.py::test_give_up_after_three PASSED                  [ 80%]
+day27/test_gemini.py::test_no_retry_on_400 PASSED                      [100%]
+
+============================= 5 passed in 0.06s ==============================
+
+# 일부러 틀려 보기: 43번 줄의 기대값을 [1, 1]로 잘못 적음
+$ pytest day27 -q
+...F.                                                                  [100%]
+================================== FAILURES ==================================
+__________________________ test_give_up_after_three __________________________
+
+    def test_give_up_after_three():
+        client, calls = fake_client([httpx.Response(503), httpx.Response(503), httpx.Response(503)])
+        waits = []
+        with pytest.raises(httpx.HTTPStatusError):
+            ask(client, "fake-key", "질문", pause=waits.append)
+        assert calls == [503, 503, 503]
+>       assert waits == [1, 1]
+E       assert [1, 2] == [1, 1]
+E         
+E         At index 1 diff: 2 != 1
+E         Use -v to get more diff
+
+day27/test_gemini.py:43: AssertionError
+========================== short test summary info ===========================
+FAILED day27/test_gemini.py::test_give_up_after_three - assert [1, 2] == [1, 1]
+1 failed, 4 passed in 0.05s
+(종료 코드 1)
+
+# 기대값을 [1, 2]로 되돌린 뒤
+$ pytest day27 -q
+.....                                                                  [100%]
+5 passed in 0.03s
+
+# 퀴즈: Retry-After가 60이면 몇 초?
+$ python day27/quiz.py
+10
+
+# 미션 ② 정답 예시 (내 실습 폴더에서는 파일 이름이 test_mission.py)
+$ pytest day27 -q
+.......                                                                [100%]
+7 passed in 0.02s
+
+# 설치 목록 고치기
+$ pip freeze > requirements.txt
+$ cat requirements.txt
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.22
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.1
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+
+# 오늘 파일을 커밋으로 기록한 뒤, 커밋에 담긴 것 확인 (git show는 확인용이라 따라 치지 않아도 돼요. 해시는 사람마다 달라요)
+$ git add day27 requirements.txt
+$ git commit -m "Day 27: 재시도하는 클라이언트와 테스트"
+$ git show --stat --format='%h %s'
+988ba24 Day 27: 재시도하는 클라이언트와 테스트
+
+ day27/gemini.py       | 28 ++++++++++++++++++++++++++++
+ day27/quiz.py         |  4 ++++
+ day27/run.py          | 15 +++++++++++++++
+ day27/test_gemini.py  | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ day27/test_mission.py | 11 +++++++++++
+ day27/timeout.py      | 10 ++++++++++
+ requirements.txt      |  5 +++++
+ 7 files changed, 122 insertions(+)
