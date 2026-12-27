@@ -23,9 +23,19 @@ $ git commit -m "Day 30: 배포 준비"
 키 없이 첫 배포   → 17초, 운세 보기 → "서버에 GEMINI_API_KEY가 없어요"
 키 등록 뒤 Redeploy → 13초, 운세 보기 → AI가 지은 운세
 푸시 뒤 자동 배포 → 18초
-같은 별자리 두 번 → 첫 번째 2.4초, 두 번째 0.07초(보관한 답)
+같은 별자리 두 번 → 첫 번째 2.4초, 두 번째 0.07초(보관한 답. 한 시간 보관으로 시험했을 때 잰 값)
 /.env · 코드 파일 → 404
 
 ## 3. 완성본을 내 컴퓨터에서 (FORTUNE_OFFLINE=1)
-GET /api/fortune?sign=물병자리   → 200, cache-control: public, s-maxage=3600
+GET /api/fortune?sign=물병자리   → 200, cache-control: public, s-maxage=11333 (밤 8시 51분에 켰을 때. 자정까지 남은 초라서 때마다 달라요)
 GET /api/fortune?sign=고양이자리 → 400 {"detail":"없는 별자리예요"}
+GET /img/cover.jpg → 200
+GET /.env · /app.py → 404
+
+## 4. 확장 예시(extra_saju)
+$ python pillar.py
+무술
+$ python check_pillar.py
+무술
+13개 중 13개 맞음
+Gemini에게 일주를 물었을 때: 세 날짜를 세 번씩, 아홉 번 중 한 번 맞음

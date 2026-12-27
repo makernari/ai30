@@ -24,7 +24,7 @@ def get_answer(sign):
         return ask_fortune(client, key, sign)
 
 @app.get("/api/fortune")
-def fortune(sign: str):
+def fortune(sign: str) -> Fortune:
     if sign not in SIGNS:
         raise HTTPException(400, "없는 별자리예요")
     try:

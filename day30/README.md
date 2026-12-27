@@ -92,32 +92,67 @@ git push
 | `이름.vercel.app` | 누구나 |
 | `이름-긴글자-계정.vercel.app` | Vercel에 로그인한 나(그 배포 하나만 가리켜요) |
 
-## 8. 받은 답을 한 시간 보관하기
+## 8. 받은 답을 자정까지 보관하기(캐시)
 
-누가 누르든 내 키의 무료 한도를 써요. [`fortune/app.py`](fortune/app.py)의 세 곳을 고쳐요.
+누가 누르든 내 키의 무료 한도를 써요. 그래서 한 번 받은 답을 보관해 뒀다가 다시 꺼내 줘요. 이걸 **캐시**라고 해요.
+
+| 가게 진열대 | 우리 서비스 |
+|---|---|
+| 첫 손님이 물병자리를 주문하면 | 서버가 Gemini에 다녀오고 답을 보관해요 |
+| 다음 손님부터 | 보관한 답을 바로 줘요 |
+| 자정이 지나면 | 보관한 답을 버리고 새 운세를 받아요 |
+
+화면이 AI를 바로 부르지 않고 **우리 서버를 거치기 때문에** 할 수 있는 일이에요. 별자리는 열두 개뿐이라 손님이 많아도 하루에 열두 번쯤만 다녀오면 돼요.
+
+[`fortune/app.py`](fortune/app.py)에서 다섯 줄을 손봐요.
+
+```python
+import time
+```
 
 ```python
 from fastapi import FastAPI, HTTPException, Response
 ```
 
 ```python
-def fortune(sign: str, response: Response):
+def fortune(sign: str, response: Response) -> Fortune:
 ```
 
 ```python
-    response.headers["Cache-Control"] = "public, s-maxage=3600"
+    left = 86400 - (int(time.time()) + 9 * 3600) % 86400  # 한국 시간으로 오늘이 몇 초 남았는지
+    response.headers["Cache-Control"] = f"public, s-maxage={left}"
     return card
 ```
 
-한 시간 동안 같은 별자리에는 Vercel이 저장해 둔 답을 줘요. 고친 코드는 푸시만 하면 저절로 다시 배포돼요.
+- `86400`은 하루를 초로 센 수, `9 * 3600`은 한국 시간이 세계 표준보다 빠른 아홉 시간이에요.
+- `s-maxage`는 이 답을 몇 초 동안 보관해도 되는지 알려 주는 값이에요. [Vercel이 이 헤더를 읽고](https://vercel.com/docs/caching/cache-control-headers) 답을 보관해요. 내 컴퓨터에서 켠 서버에서는 보관되지 않아요.
+- 새로 배포하면 보관한 답은 비워져요.
+
+고친 코드는 푸시만 하면 저절로 다시 배포돼요.
 
 ```
 git add fortune/app.py
-git commit -m "Day 30: 한 시간 동안 답 보관"
+git commit -m "Day 30: 자정까지 답 보관"
 git push
 ```
 
-## 9. 최종 점검표
+## 9. 링크를 보내면 그림이 뜨게 하기
+
+[`fortune/web/index.html`](fortune/web/index.html)의 `head` 안에 세 줄을 더해요. 안티그래비티에게 부탁해도 좋아요([`프롬프트.md`](../day29/프롬프트.md)의 8).
+
+```html
+<meta property="og:title" content="AI 오늘의 운세">
+<meta property="og:description" content="별명과 생일을 넣으면 오늘의 운세를 알려 드려요">
+<meta property="og:image" content="https://내주소.vercel.app/img/cover.jpg">
+```
+
+`내주소`를 **내 주소로 꼭 바꾸세요.** 그림 주소는 `https://`부터 전체를 적어야 해요. 푸시하고 배포가 끝나면 메신저에서 나에게 주소를 보내 확인해요. 전에 보낸 적이 있는 주소라면 메신저가 옛 모습을 잠시 기억할 수 있어요.
+
+## 10. 확장 예시: 사주풀이를 만든다면
+
+만들 수는 있지만 정확도와 무료 한도, 개인정보를 조심해야 해요. AI에게 일주를 아홉 번 물었더니 한 번만 맞았어요. 까닭과 계산 코드는 [`extra_saju`](extra_saju/)에 있어요.
+
+## 11. 최종 점검표
 
 - [ ] 푸시하고 Pull Request로 병합할 수 있다 ([Day 21](../day21/))
 - [ ] 충돌을 고치고, 키가 올라가면 새 키부터 만든다 ([Day 22](../day22/))
@@ -153,6 +188,7 @@ Vercel에 키를 등록하고 저장했는데 여전히 키가 없다고 나와�
 | 푸시했는데 배포가 막혀요 | `git config user.email`이 내 GitHub 계정의 이메일과 같은지. 비공개 저장소는 Vercel 계정 주인의 커밋만 배포돼요 |
 | 앱을 찾지 못한대요 | Root Directory가 `fortune`인지 |
 | `서버에 GEMINI_API_KEY가 없어요` | 이름의 철자, 그리고 다시 배포했는지 |
+| 링크 그림이 안 떠요 | 그림 주소가 `https://내 짧은 주소/img/cover.jpg`인지, 브라우저에서 그 주소가 열리는지 |
 | `AI에게 답을 받지 못했어요` | 키 값이 맞는지, 무료 한도를 다 쓰지 않았는지 |
 | 친구에게 로그인 화면이 나와요 | 긴 주소를 보냈어요. 짧은 주소를 보내세요 |
 
@@ -162,10 +198,11 @@ Vercel에 키를 등록하고 저장했는데 여전히 키가 없다고 나와�
 
 ## 파일
 
-- [`fortune/`](fortune/): 배포한 모습 그대로의 완성본
+- [`fortune/`](fortune/): 배포할 때 필요한 완성본(`docs/`와 `shrink.py`는 [Day 29](../day29/fortune/)에 있어요). `web/index.html`의 `내주소`만 바꾸면 돼요
+- [`extra_saju/`](extra_saju/): 사주풀이 확장 예시
 - [`README_example.md`](README_example.md): 내 저장소 README 예시
 - [`.env.example`](.env.example) · [`run_log.txt`](run_log.txt): 실제 실행 기록
-- [`day30_slides.pdf`](day30_slides.pdf): 영상 슬라이드 24장(PDF)
+- [`day30_slides.pdf`](day30_slides.pdf): 영상 슬라이드 29장(PDF)
 
 ## 더 해 보고 싶다면
 

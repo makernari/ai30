@@ -12,19 +12,38 @@ GET /app.py  → 404
 ## 2. 키가 없을 때 (FORTUNE_OFFLINE 없이)
 GET /api/fortune?sign=물병자리   → 500 {"detail":"서버에 GEMINI_API_KEY가 없어요"}
 
-## 3. 안티그래비티
+## 3. 종이 세 장과 그림 (Gemini 앱, FastAPI)
+기획서 → docs/prd.md (Gemini가 권한 보라색을 크림색과 주황색으로 고침)
+GET /openapi.json → 200, docs/openapi.json으로 저장
+디자인 시안 → docs/design.png
+대표 이미지 두 번(처음 그림은 메일 아이콘처럼 보여서 고침) → docs/cover.png
+별자리 그림 열두 개 한 장 → docs/zodiac.png
+$ pip install pillow          (Pillow 13.0.0)
+$ python fortune/shrink.py
+cover (2688, 1512) → (1200, 630)
+zodiac (2304, 1728) → (1152, 864)
+대표 이미지 3.4MB → 54KB
+
+## 4. 안티그래비티
 $ agy --version
 1.6.4
-주문서 → web/index.html +298 (약 1분)
-"운세 문장 글자를 지금의 두 배로 키워 줘. 다른 곳은 그대로 둬." → web/index.html +1 -1
+프롬프트 6 → web/index.html 새 파일 (약 1분). 만들 때마다 줄 수가 달라요: 이 폴더의 화면은 703줄, 영상 속 화면은 +628
+프롬프트 7 → web/index.html +1 -1
+-    object-fit: cover;
++    object-fit: contain;
 
-## 4. 커밋
+## 5. 점검
+빈칸 막기, 2월 30일 없음, 별자리와 그림 열두 개, 운세·색·숫자, 너비 1280·390·320에서 넘침 없음
+서버를 끄고 버튼 → "서버에 연결하지 못했어요"
+
+## 6. 커밋
 $ git status --short
+ M fortune/client.py
 ?? fortune/app.py
+?? fortune/docs/
+?? fortune/shrink.py
 ?? fortune/web/
 $ git add fortune
 $ git commit -m "Day 29: 운세 웹 화면"
-[main ae3ff35] Day 29: 운세 웹 화면
- 2 files changed, 336 insertions(+)
- create mode 100644 fortune/app.py
- create mode 100644 fortune/web/index.html
+[main 7d12358] Day 29: 운세 웹 화면
+ 11 files changed, 929 insertions(+), 2 deletions(-)

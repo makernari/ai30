@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from pathlib import Path
 
 import httpx
@@ -24,7 +25,7 @@ def get_answer(sign):
         return ask_fortune(client, key, sign)
 
 @app.get("/api/fortune")
-def fortune(sign: str, response: Response):
+def fortune(sign: str, response: Response) -> Fortune:
     if sign not in SIGNS:
         raise HTTPException(400, "없는 별자리예요")
     try:
@@ -33,7 +34,8 @@ def fortune(sign: str, response: Response):
         raise HTTPException(503, "AI에게 답을 받지 못했어요")
     except ValueError:
         raise HTTPException(502, "AI의 답이 약속한 모양과 달라요")
-    response.headers["Cache-Control"] = "public, s-maxage=3600"
+    left = 86400 - (int(time.time()) + 9 * 3600) % 86400  # 한국 시간으로 오늘이 몇 초 남았는지
+    response.headers["Cache-Control"] = f"public, s-maxage={left}"
     return card
 
 app.frontend("/", directory=HERE / "web")
