@@ -208,7 +208,7 @@ pip install -r requirements.txt
 | 표준 라이브러리 | `datetime` (나중에 `json` · `pathlib`도) | 설치 없이 `import` |
 | 패키지 | `pydantic` | `pip install` 후 `import`, `requirements.txt`에 기록 |
 
-불러오는 말은 셋 다 `import`예요. 다른 건 **어디서 왔느냐**뿐이에요. 마지막에 완성할 AI 오늘의 운세에서도 별자리 목록과 운세 함수는 `fortune.py` 서랍에 두고, 입구 파일이 그걸 불러 써요. `requirements.txt`는 Day 30에 GitHub에 제출할 때 함께 올라가요.
+불러오는 말은 셋 다 `import`예요. 다른 건 **어디서 왔느냐**뿐이에요. 마지막에 완성할 AI 오늘의 운세에서도 별자리 목록과 운세 함수는 `fortune.py` 서랍에 두고, 입구 파일이 그걸 불러 써요. Day 30에 인터넷에 공개할 때도 `requirements.txt`에 필요한 패키지를 적어요.
 
 ## 11. 따라 하기
 
