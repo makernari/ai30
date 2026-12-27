@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 오늘의 운세</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 16px 20px;
+      background-color: #f4f7fb;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(1.75rem, 6vw, 2.15rem);
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      font: inherit;
+      font-size: 1.125rem;
+      border-radius: 12px;
+    }
+
+    input,
+    select {
+      padding: 13px 15px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #111827;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    button {
+      margin-top: 4px;
+      padding: 14px 18px;
+      border: none;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+
+    .result {
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #dbeafe;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+
+    .result-line {
+      margin: 0;
+    }
+
+    .result-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .result-message {
+      font-size: 2.3rem;
+      color: #1f2937;
+    }
+
+    .result-lucky {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.98rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI 오늘의 운세</h1>
+
+    <form id="fortune-form" novalidate>
+      <div class="field">
+        <label for="nickname">별명</label>
+        <input
+          id="nickname"
+          type="text"
+          placeholder="예: 코비"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="sign">별자리</label>
+        <select id="sign">
+          <option value="양자리">양자리</option>
+          <option value="황소자리">황소자리</option>
+          <option value="쌍둥이자리">쌍둥이자리</option>
+          <option value="게자리">게자리</option>
+          <option value="사자자리">사자자리</option>
+          <option value="처녀자리">처녀자리</option>
+          <option value="천칭자리">천칭자리</option>
+          <option value="전갈자리">전갈자리</option>
+          <option value="궁수자리">궁수자리</option>
+          <option value="염소자리">염소자리</option>
+          <option value="물병자리">물병자리</option>
+          <option value="물고기자리">물고기자리</option>
+        </select>
+      </div>
+
+      <button id="submit-btn" type="submit">운세 보기</button>
+    </form>
+
+    <p id="error-box" class="feedback" role="alert" hidden></p>
+
+    <section id="result-box" class="result" aria-live="polite" hidden>
+      <p id="result-title" class="result-line result-title"></p>
+      <p id="result-message" class="result-line result-message"></p>
+      <p id="result-lucky" class="result-line result-lucky"></p>
+    </section>
+  </main>
+
+  <footer>재미로 보는 운세예요.</footer>
+
+  <script>
+    const form = document.getElementById("fortune-form");
+    const nicknameInput = document.getElementById("nickname");
+    const signSelect = document.getElementById("sign");
+    const submitBtn = document.getElementById("submit-btn");
+    const errorBox = document.getElementById("error-box");
+    const resultBox = document.getElementById("result-box");
+    const resultTitle = document.getElementById("result-title");
+    const resultMessage = document.getElementById("result-message");
+    const resultLucky = document.getElementById("result-lucky");
+
+    function showError(text) {
+      resultBox.hidden = true;
+      errorBox.textContent = text;
+      errorBox.hidden = false;
+    }
+
+    function showResult(sign, nickname, message, luckyColor, luckyNumber) {
+      errorBox.hidden = true;
+      resultTitle.textContent = `[${sign}] ${nickname}님의 오늘의 운세`;
+      resultMessage.textContent = String(message ?? "");
+      resultLucky.textContent = `행운의 색 ${String(luckyColor ?? "")}, 행운의 숫자 ${String(luckyNumber ?? "")}`;
+      resultBox.hidden = false;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const nickname = nicknameInput.value.trim();
+      const sign = signSelect.value;
+
+      if (!nickname) {
+        showError("별명을 입력해 주세요.");
+        nicknameInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "불러오는 중...";
+      errorBox.hidden = true;
+      resultBox.hidden = true;
+
+      let response;
+      try {
+        response = await fetch(`/api/fortune?sign=${encodeURIComponent(sign)}`);
+      } catch (_err) {
+        showError("서버에 연결하지 못했어요");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "운세 보기";
+        return;
+      }
+
+      try {
+        const data = await response.json();
+
+        if (!response.ok) {
+          const detail = data && typeof data.detail === "string"
+            ? data.detail
+            : "운세를 불러오지 못했어요.";
+          showError(detail);
+          return;
+        }
+
+        showResult(
+          sign,
+          nickname,
+          data.message,
+          data.lucky_color,
+          data.lucky_number
+        );
+      } catch (_err) {
+        showError("운세를 불러오지 못했어요.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "운세 보기";
+      }
+    });
+  </script>
+</body>
+</html>

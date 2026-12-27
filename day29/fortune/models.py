@@ -6,4 +6,4 @@ SIGNS = ["양자리", "황소자리", "쌍둥이자리", "게자리", "사자자
 class Fortune(BaseModel):
     message: str = Field(min_length=1)
     lucky_color: str = Field(min_length=1)
-    lucky_number: int = Field(ge=1, le=99)
+    lucky_number: int

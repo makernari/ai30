@@ -44,7 +44,7 @@ git status
 | 칸 | 고를 것 | 왜 |
 |---|---|---|
 | Repository name | `ai-dev-30` | 영문자 · 숫자 · `.` `-` `_`만 쓸 수 있어요 |
-| Choose visibility | **Private** (나만 보기) | 공개 여부는 Day 30 제출 때 내가 정해요 |
+| Choose visibility | **Private** (나만 보기) | 비공개로 둬도 Day 30에 서비스를 공개하는 데 문제없어요 |
 | Add README | **Off** | 내 컴퓨터에 기록이 이미 있어서 비워 둬요 |
 | Add .gitignore | **No .gitignore** | 어제 만든 것이 이미 있어요 |
 | Add license | **No license** | 비워 둬요 |
