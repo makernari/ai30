@@ -1,0 +1,133 @@
+# Day 29 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2, httpx 0.29.0, pytest 9.2.0
+# 2026-12-25, 강의를 만들 때 실제로 실행한 결과를 그대로 옮김(폴더 경로만 줄이고, 화면 너비 때문에 접힌 줄은 폄)
+# 진짜 주소에 물은 기록은 .env에 연습용 가짜 키를 둔 채 부른 결과예요. 진짜 키는 여기에 없고, 진짜 키로 받은 답도 싣지 않았어요.
+# 테스트에 걸린 시간(in 0.47s 같은 값)은 실행할 때마다 달라요. 계정 이름 kobi는 예시예요. 커밋 해시는 사람마다 달라요.
+
+# 시작: 어제 작업이 커밋돼 있는지
+$ git status
+현재 브랜치 main
+브랜치가 'origin/main'에 맞게 업데이트된 상태입니다.
+
+커밋할 사항 없음, 작업 폴더 깨끗함
+
+# 테스트 먼저: test_models.py만 쓰고 models.py는 어제 그대로
+$ pytest fortune -q
+...F                                                                   [100%]
+================================== FAILURES ==================================
+____________________________ test_number_too_big _____________________________
+
+    def test_number_too_big():
+        answer = {**GOOD, "lucky_number": 777}
+>       with pytest.raises(ValidationError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+fortune/test_models.py:23: Failed
+========================== short test summary info ===========================
+FAILED fortune/test_models.py::test_number_too_big - Failed: DID NOT RAISE ValidationError
+1 failed, 3 passed in 0.18s
+
+# models.py의 lucky_number에 1~99 범위를 넣은 뒤
+$ pytest fortune -q
+....                                                                   [100%]
+4 passed in 0.09s
+
+# cli.py를 고친 뒤: 성공은 0
+$ python fortune/cli.py 코비 물병자리 --offline; echo "종료 코드: $?"
+[물병자리] 코비님의 오늘의 운세
+작은 도전이 큰 기쁨이 돼요
+행운의 색 파랑, 행운의 숫자 7
+(재미로 보는 운세예요. 오늘 3번째 기록)
+종료 코드: 0
+
+# 없는 별자리: argparse가 막고 2
+$ python fortune/cli.py 코비 고양이자리 --offline; echo "종료 코드: $?"
+usage: cli.py [-h] [--offline] [--data DATA]
+              nickname {양자리,황소자리,쌍둥이자리,게자리,사자자리,처녀자리,천칭자리,전갈자리,궁수자리,염소자리,물병자리,물고기자리}
+cli.py: error: argument sign: invalid choice: '고양이자리', maybe you meant '양자리'? (choose from '양자리', '황소자리', '쌍둥이자리', '게자리', '사자자리', '처녀자리', '천칭자리', '전갈자리', '궁수자리', '염소자리', '물병자리', '물고기자리')
+종료 코드: 2
+
+# 가짜 키로 진짜 주소에 묻기: 요청 실패, 1
+$ python fortune/cli.py 코비 물병자리; echo "종료 코드: $?"
+요청 실패: 상태 코드 400
+종료 코드: 1
+
+# 키가 없을 때: .env 이름을 잠깐 바꿨다가 되돌림
+$ mv .env .env.bak
+$ python fortune/cli.py 코비 물병자리; echo "종료 코드: $?"
+GEMINI_API_KEY가 없어요. .env 파일을 확인하세요.
+종료 코드: 1
+$ mv .env.bak .env
+
+# 이상한 답: fixtures/fortune_sample.json의 숫자 7을 "많이"로 바꿔 저장한 뒤
+$ git status --short
+ M fortune/cli.py
+ M fortune/fixtures/fortune_sample.json
+ M fortune/models.py
+?? fortune/test_models.py
+$ python fortune/cli.py 코비 물병자리 --offline; echo "종료 코드: $?"
+AI의 답이 약속한 모양과 달라요. 저장하지 않았어요.
+종료 코드: 1
+$ git restore fortune/fixtures/fortune_sample.json
+$ git status --short
+ M fortune/cli.py
+ M fortune/models.py
+?? fortune/test_models.py
+
+# test_client.py와 test_cli.py를 더한 뒤: 테스트 열 개
+$ pytest fortune -q
+..........                                                             [100%]
+10 passed in 0.47s
+$ pytest fortune -v
+============================ test session starts =============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- .../AI-Dev-30/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .../AI-Dev-30
+plugins: anyio-4.16.0
+collected 10 items
+
+fortune/test_cli.py::test_offline_saves PASSED                         [ 10%]
+fortune/test_cli.py::test_wrong_sign PASSED                            [ 20%]
+fortune/test_client.py::test_answer_becomes_dict PASSED                [ 30%]
+fortune/test_client.py::test_429_then_success PASSED                   [ 40%]
+fortune/test_client.py::test_429_three_times PASSED                    [ 50%]
+fortune/test_client.py::test_answer_is_not_json PASSED                 [ 60%]
+fortune/test_models.py::test_good_answer PASSED                        [ 70%]
+fortune/test_models.py::test_missing_color PASSED                      [ 80%]
+fortune/test_models.py::test_number_is_word PASSED                     [ 90%]
+fortune/test_models.py::test_number_too_big PASSED                     [100%]
+
+============================= 10 passed in 0.17s =============================
+
+# 올리기 전 키 점검 세 가지
+$ git status --short
+ M fortune/cli.py
+ M fortune/models.py
+?? fortune/test_cli.py
+?? fortune/test_client.py
+?? fortune/test_models.py
+$ git ls-files | grep -i env
+.env.example
+day03/check_env.py
+day19/env.py
+$ git grep -n "AIza"
+day19/bad.py:1:API_KEY = "AIzaSy-FAKE-0000-DEMO-KEY-1234"
+
+# 커밋하고 올리기
+$ git add fortune
+$ git commit -m "Day 29: 오류 처리와 자동 테스트"
+[main 33f1cc5] Day 29: 오류 처리와 자동 테스트
+ 5 files changed, 100 insertions(+), 8 deletions(-)
+ create mode 100644 fortune/test_cli.py
+ create mode 100644 fortune/test_client.py
+ create mode 100644 fortune/test_models.py
+$ git push
+오브젝트 나열하는 중: 12, 완료.
+오브젝트 개수 세는 중: 100% (12/12), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (8/8), 완료.
+오브젝트 쓰는 중: 100% (8/8), 2.18 KiB | 2.18 MiB/s, 완료.
+Total 8 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/kobi/ai-dev-30.git
+   64a80ad..33f1cc5  main -> main

@@ -1,0 +1,145 @@
+# Day 30 실행 기록 — macOS, VS Code 터미널, 실습 폴더 .../AI-Dev-30/(.venv 켬), Python 3.15.2, httpx 0.29.0, pytest 9.2.0
+# 2026-12-25, 강의를 만들 때 GitHub의 비공개 연습 저장소로 실제로 실행한 결과를 영상 화면에서 그대로 옮김
+# (화면을 비운 clear 줄은 빼고, 화면 너비 때문에 접힌 줄은 폄)
+# 계정 이름 kobi는 예시예요. 여러분 화면에는 내 GitHub 아이디가 나와요. 해시와 커밋 수는 사람마다 달라요.
+# 테스트에 걸린 시간(in 0.06s 같은 값)은 실행할 때마다 달라요. 진짜 키는 여기에 없고, 진짜 키로 받은 답도 싣지 않았어요.
+
+## 1. 제출 전 점검 네 가지
+$ git status
+현재 브랜치 main
+브랜치가 'origin/main'에 맞게 업데이트된 상태입니다.
+
+커밋할 사항 없음, 작업 폴더 깨끗함
+$ pytest fortune -q
+..........                                                             [100%]
+10 passed in 0.06s
+$ pip freeze > requirements.txt
+$ git status --short
+$ cat .env.example
+GEMINI_API_KEY=여기에_내_키를_넣으세요
+
+## 2. 브랜치에서 README.md 새로 쓰기 (README_example.md와 같은 내용)
+$ git switch -c day30-submit
+새로 만든 'day30-submit' 브랜치로 전환합니다
+$ git diff --stat
+ README.md | 48 ++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 4 deletions(-)
+$ git add README.md
+$ git commit -m "README: 설치·실행·테스트 방법"
+[day30-submit e389a7f] README: 설치·실행·테스트 방법
+ 1 file changed, 44 insertions(+), 4 deletions(-)
+$ git push -u origin day30-submit
+오브젝트 나열하는 중: 5, 완료.
+오브젝트 개수 세는 중: 100% (5/5), 완료.
+Delta compression using up to 10 threads
+오브젝트 압축하는 중: 100% (3/3), 완료.
+오브젝트 쓰는 중: 100% (3/3), 1.07 KiB | 1.07 MiB/s, 완료.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote:
+remote: Create a pull request for 'day30-submit' on GitHub by visiting:
+remote:      https://github.com/kobi/ai-dev-30/pull/new/day30-submit
+remote:
+To https://github.com/kobi/ai-dev-30.git
+ * [new branch]      day30-submit -> day30-submit
+branch 'day30-submit' set up to track 'origin/day30-submit'.
+
+## 3. GitHub 화면: Pull Request 만들고 병합
+#   Compare & pull request → base: main ← compare: day30-submit
+#   제목: README: 설치·실행·테스트 방법 / 설명: 처음 받는 사람도 따라 할 수 있게 설치·실행·테스트 방법을 적었어요.
+#   Create pull request → Files changed에서 +44 -4 확인
+#   Merge pull request → Confirm merge(커밋 메시지: Merge pull request #2 from kobi/day30-submit) → Delete branch
+
+## 4. 내 컴퓨터의 main도 최신으로
+$ git switch main
+'main' 브랜치로 전환합니다
+브랜치가 'origin/main'에 맞게 업데이트된 상태입니다.
+$ git pull
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+오브젝트 묶음 푸는 중: 100% (1/1), 968 bytes | 968.00 KiB/s, 완료.
+https://github.com/kobi/ai-dev-30 URL에서
+   33f1cc5..b5fb0cd  main       -> origin/main
+업데이트 중 33f1cc5..b5fb0cd
+Fast-forward
+ README.md | 48 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 4 deletions(-)
+$ git branch -d day30-submit
+day30-submit 브랜치 삭제 (과거 e389a7f).
+
+## 5. 30일 기록
+$ git log --oneline | wc -l
+      21
+$ git log --oneline -6
+b5fb0cd (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from kobi/day30-submit
+e389a7f (origin/day30-submit) README: 설치·실행·테스트 방법
+33f1cc5 Day 29: 오류 처리와 자동 테스트
+64a80ad Day 28: 운세 CLI 조립(호출·검증·저장)
+988ba24 Day 27: 재시도하는 클라이언트와 테스트
+c1b4be0 Day 26: 비동기로 함께 기다리기
+
+## 6. 다시 실행 확인: 새 폴더에 내려받기
+$ cd ..
+$ git clone https://github.com/kobi/ai-dev-30.git check-30
+'check-30'에 복제합니다...
+remote: Enumerating objects: 255, done.
+remote: Counting objects: 100% (255/255), done.
+remote: Compressing objects: 100% (203/203), done.
+remote: Total 255 (delta 30), reused 249 (delta 26), pack-reused 0 (from 0)
+오브젝트를 받는 중: 100% (255/255), 43.18 KiB | 3.32 MiB/s, 완료.
+델타를 알아내는 중: 100% (30/30), 완료.
+$ cd check-30
+$ ls
+day02			day12			day23
+day03			day13			day24
+day04			day14			day25
+day05			day15			day26
+day06			day16			day27
+day07			day17			fortune
+day08			day18			README.md
+day09			day19			requirements.txt
+day10			day20
+day11			day22
+$ ls -a | grep env
+.env.example
+
+## 7. VS Code 새 창으로 check-30을 열고 가상 환경을 만든 뒤 (설치 진행 줄은 줄임)
+$ pip install -r requirements.txt
+Successfully installed Pygments-2.21.1 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset-normalizer-3.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic_core-2.50.5 pytest-9.2.0 python-dotenv-1.2.4 requests-2.34.2 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.1
+$ pip list
+Package            Version
+------------------ ----------
+annotated-types    0.8.0
+anyio              4.16.0
+certifi            2026.11.20
+charset-normalizer 3.5.3
+h11                0.16.0
+httpcore           1.0.9
+httpx              0.29.0
+idna               3.22
+iniconfig          2.3.1
+packaging          26.4
+pip                26.2.2
+pluggy             1.7.0
+pydantic           2.14.4
+pydantic_core      2.50.5
+Pygments           2.21.1
+pytest             9.2.0
+python-dotenv      1.2.4
+requests           2.34.2
+typing_extensions  4.16.0
+typing-inspection  0.4.5
+urllib3            2.8.1
+$ pytest fortune -q
+..........                                                             [100%]
+10 passed in 0.19s
+
+## 8. 실행: 견본 답으로 한 번, 키 없이 한 번(일부러 틀려 보기. 종료 코드는 1)
+$ python fortune/cli.py 코비 물병자리 --offline
+[물병자리] 코비님의 오늘의 운세
+작은 도전이 큰 기쁨이 돼요
+행운의 색 파랑, 행운의 숫자 7
+(재미로 보는 운세예요. 오늘 1번째 기록)
+$ python fortune/cli.py 코비 물병자리
+GEMINI_API_KEY가 없어요. .env 파일을 확인하세요.
