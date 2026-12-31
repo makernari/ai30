@@ -16,7 +16,7 @@
    (Microsoft Store에서 `Python install manager`를 찾아 설치해도 같아요)
 2. 시작 메뉴에서 **터미널**을 열고 `python` 입력 → 최신 Python을 받아 설치해요. 질문이 나오면 `Y`(PATH에 추가할지 묻는 질문도 `Y`)
 3. 설치가 끝나면 `>>>` 가 보이는 Python 화면이 바로 켜져요. `exit()`를 입력하고 Enter를 눌러 빠져나오세요
-4. 터미널을 닫았다가 다시 열고 `python --version` → `Python 3.15` 또는 더 큰 숫자가 나오면 성공
+4. 터미널을 닫았다가 다시 열고 `python --version` → `Python 3.15` 또는 더 큰 숫자가 나오면 성공. 더 작은 숫자가 나오면 아래 [막히면](#막히면)의 "예전 Python"을 봐요
 5. **Git**: `git-scm.com` → Windows 설치 페이지에서 **64-bit Git for Windows Setup** → 처음 골라진 그대로 **Next** … **Install** → **Finish**
 6. **VS Code**: `code.visualstudio.com` → **Download for Windows** → 동의 → 추가 작업 선택에서 **PATH에 추가**가 체크돼 있는지 확인 → 설치 → 마침
 
@@ -70,7 +70,7 @@ print("내 컴퓨터에서 Python이 돌아가요.")
 
 ## 4. 일부러 틀려 보기 — command not found
 
-맥 터미널에 `python`(3 없이)으로 실행하면 이렇게 나와요.
+맥 터미널에 `python`(3 없이)으로 실행하면 이렇게 나와요. Windows는 `python`이 맞는 명령이라 이 에러가 나지 않아요. 읽는 법만 봐 두세요.
 
 ```
 % python day02/hello.py
@@ -87,7 +87,7 @@ Day 3에 가상 환경을 만들면 맥에서도 `python` 한 단어로 돼요.
 
 ## 5. 오늘의 미션
 
-1. `hello.py`에 **내 이름이 들어간 인사**를 셋째 줄로 추가하고, ▶ 실행으로 세 줄이 나오게 하기
+1. `hello.py`에 **내 이름이 들어간 인사**를 셋째 줄로 추가하고(별명도 좋아요), ▶ 실행으로 세 줄이 나오게 하기
 2. 터미널에서 **Python과 Git 버전** 확인하기
 3. 영상 댓글에 **`Day 2 완료`**와 내 Python 버전 한 줄 남기기 (Windows인지 Mac인지도 함께)
 
@@ -115,12 +115,13 @@ print("안녕, 나는 하나야!")
 | 증상 | 해 볼 것 |
 |---|---|
 | Windows에서 `python`을 쳐도 아무 반응이 없거나 Microsoft Store가 열려요 | install manager 설치(1단계)를 먼저 했는지 확인하고, 터미널을 닫았다가 다시 열어요 |
+| Windows에서 `python --version`이 3.15보다 작아요 (**예전 Python**이 있던 컴퓨터) | `where.exe python`으로 어느 Python이 먼저 잡히는지 봐요. `pymanager list`에 3.15가 없으면 `pymanager install 3.15`로 설치해요. 예전 Python은 지우지 않아도 돼요. VS Code에서 `Ctrl+Shift+P` → `Python: Select Interpreter` → **3.15**로 시작하는 줄을 고르고 ▶로 실행해요. Day 3에 가상 환경을 만들 때도 3.15를 골라요 |
 | VS Code 터미널에서 빨간 글씨 / 명령을 못 찾아요 | 설치 뒤에 VS Code를 완전히 껐다 켜고 다시 해 봐요(새로 설치한 프로그램은 다시 열어야 보여요) |
 | 맥에서 `command not found: python` | 맥은 `python3`로 입력해요 |
 | 맥에서 `git --version`을 쳤더니 설치 창이 떠요 | 정상이에요. Install을 누르고 끝난 뒤 다시 입력해요 |
 | ▶ 버튼이 안 보여요 | Python 확장을 설치했는지, 열린 파일 이름이 `.py`로 끝나는지 확인해요 |
 | 고쳤는데 결과가 그대로예요 | 저장을 안 했을 수 있어요. 탭의 ● 가 사라졌는지 봐요 |
-| 회사 컴퓨터라 설치가 막혀요 | 관리자에게 Python과 VS Code 설치를 부탁해요 |
+| 회사 컴퓨터라 설치가 막혀요 | 관리자에게 **Python · Git · VS Code · Python 확장(Microsoft)** 설치를 한 번에 부탁해요 |
 
 어디서 막혔는지(영상 목차 시각) 댓글로 남겨 주면 같은 운영체제를 쓰는 분들과 함께 풀 수 있어요.
 

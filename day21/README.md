@@ -149,7 +149,7 @@ git branch
 
 ## 7. README.md 쓰고 커밋
 
-`AI-Dev-30` **맨 위 폴더**에 `README.md`를 만들어요. 저장소가 무엇인지 알려 주는 소개 글이에요. 예시는 [`README_example.md`](README_example.md)에 있어요(내 폴더에는 `README.md`라는 이름으로 만들어요).
+`AI-Dev-30` **맨 위 폴더**에 `README.md`를 만들어요. 저장소가 무엇인지 알려 주는 소개 글이에요. 예시는 [`README_example.md`](README_example.md)에 있어요(내 폴더에는 `README.md`라는 이름으로 만들어요). Day 21까지 만든 중간 단계의 소개라서, 생일을 넣는 웹 화면을 만드는 Day 29·30에 새 소개로 바꿔요.
 
 ```markdown
 # AI 오늘의 운세

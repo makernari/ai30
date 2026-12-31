@@ -6,6 +6,7 @@
 ## 1. 터미널 열기
 
 VS Code 위쪽 메뉴에서 **Terminal › New Terminal**을 눌러요. 아래에 터미널이 열리고, 맨 앞에 프롬프트가 보여요.
+Windows에서 `PS`로 시작하지 않으면 터미널 오른쪽 위 `+` 옆의 **∨**를 눌러 **PowerShell**을 골라요.
 
 | | 프롬프트 모양 |
 |---|---|
@@ -35,7 +36,7 @@ cd ..
 
 - 이 과목은 터미널을 늘 `AI-Dev-30`에서 시작해요. 그래야 영상의 명령을 그대로 쳐도 같은 결과가 나와요.
 - Windows에서도 `pwd`, `ls`, `mkdir`, `cd`가 돼요. `pwd` 결과는 `Path` 표 모양으로 나와요.
-- **↑ 키**: 방금 쓴 명령을 다시 불러와요. **Tab 키**: 이름 앞 몇 글자만 치고 누르면 나머지를 채워 줘요.
+- **↑ 키**: 방금 쓴 명령을 다시 불러와요. **Tab 키**: 이름 앞 몇 글자만 치고 누르면 나머지를 채워 줘요. Tab은 이미 있는 파일만 채워 주니, 아래 3번에서 파일을 만든 뒤에 `day03/ch`까지 치고 눌러 보세요.
 
 ## 3. 확인 파일 만들고 실행하기
 
@@ -48,10 +49,11 @@ print("Python 버전:", sys.version.split()[0])
 print("가상 환경 켜짐:", sys.prefix != sys.base_prefix)
 ```
 
-`AI-Dev-30`에서 실행해요. Mac은 `python3`, Windows는 `python`이에요.
+`AI-Dev-30`에서 실행해요. 내 컴퓨터에 맞는 한 줄만 입력해요.
 
 ```
-python3 day03/check_env.py
+Mac      python3 day03/check_env.py
+Windows  python day03/check_env.py
 ```
 
 ```
@@ -73,7 +75,8 @@ Python 버전: 3.15.2
 6. 터미널 오른쪽 위 휴지통 아이콘으로 터미널을 닫고, 다시 **Terminal › New Terminal**
 7. 프롬프트 맨 앞에 **`(.venv)`**가 붙으면 성공이에요. 오른쪽 아래 상태 막대에도 `.venv`가 보여요
 
-이제 Mac도 Windows도 `python` 한 단어로 실행해요.
+이제 Mac도 Windows도 `python` 한 단어로 실행해요. `(.venv) $`는 프롬프트라서 입력하지 않아요. Windows에서는 `(.venv) PS C:\Users\…\AI-Dev-30>`처럼 보여요.
+Windows에서 빨간 글씨가 나오고 `(.venv)`가 안 붙으면 아래 [Windows에서 가상 환경이 안 켜질 때](#windows에서-가상-환경이-안-켜질-때)를 봐요.
 
 ```
 (.venv) $ python day03/check_env.py
@@ -87,7 +90,7 @@ Package Version
 pip     26.3.1
 ```
 
-`pip --version` 결과 가운데의 `.venv`는 이 공구함의 pip이라는 뜻이에요. 패키지 설치는 Day 12에 해요.
+`pip --version` 결과 가운데의 `.venv`는 이 공구함의 pip이라는 뜻이에요. Windows에서는 가운데가 `.venv\Lib\site-packages\pip`로 나와요. 패키지 설치는 Day 12에 해요.
 
 ## 5. 에러 읽기: can't open file
 
@@ -140,13 +143,30 @@ pip     26.3.1
 | `가상 환경 켜짐: False`가 계속 나와요 | `(.venv)`가 붙은 새 터미널에서 `python3`이 아니라 `python`으로 실행했는지 확인 |
 | 명령 팔레트에 `Python: Create Environment`가 없어요 | Day 2에서 Python 확장(Microsoft)을 설치했는지 확인 |
 | 목록에 Python이 여러 줄 보여요 | 3.15로 시작하는 줄을 고르면 돼요. 다른 줄은 원래 있던 Python일 수 있어요 |
-| **Windows**: 새 터미널에 빨간 글씨(`Activate.ps1`을 로드할 수 없다, 스크립트를 실행할 수 없다) | PowerShell 실행 정책 때문이에요. 아래 한 줄을 입력하고(확인을 물으면 `Y`) 새 터미널을 열어요 |
+| **Windows**: 새 터미널에 빨간 글씨(`Activate.ps1`을 로드할 수 없다, 스크립트를 실행할 수 없다) | PowerShell 실행 정책 때문이에요. 바로 아래 방법대로 하면 돼요 |
+
+### Windows에서 가상 환경이 안 켜질 때
+
+**방법 1. 설정을 바꾸지 않고 실행하기 (먼저 해 보세요)**
+
+`.venv` 안의 Python을 직접 불러요. `(.venv)`가 안 보여도 같은 공구함을 써요. `AI-Dev-30`에서 입력해요.
+
+```powershell
+.\.venv\Scripts\python.exe day03/check_env.py
+.\.venv\Scripts\python.exe -m pip list
+```
+
+첫 줄의 결과가 `가상 환경 켜짐: True`면 성공이에요. Day 4부터도 `python` 자리에 `.\.venv\Scripts\python.exe`를, `pip` 자리에 `.\.venv\Scripts\python.exe -m pip`를 쓰면 돼요.
+
+**방법 2. 새 터미널마다 자동으로 켜지게 하기**
+
+내 컴퓨터라면 아래 한 줄로 실행 정책을 바꿀 수 있어요(확인을 물으면 `Y`). 그다음 새 터미널을 열어요.
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-지금 사용자에게만 적용되는 설정이에요. 자세한 내용은 공식 문서를 보세요: [Python venv](https://docs.python.org/3/library/venv.html) · [PowerShell 실행 정책](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies). 회사·학교 컴퓨터라 바뀌지 않으면 관리자에게 물어보세요.
+지금 사용자에게만 적용되고, 내 컴퓨터에 있는 스크립트를 실행할 수 있게 하는 설정이에요. 자세한 내용은 공식 문서를 보세요: [Python venv](https://docs.python.org/3/library/venv.html) · [PowerShell 실행 정책](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies). 회사·학교 컴퓨터는 설정을 바꾸지 말고 방법 1을 쓰거나 관리자에게 물어보세요.
 
 ## 파일
 

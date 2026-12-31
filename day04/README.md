@@ -7,6 +7,7 @@
 1. VS Code로 `AI-Dev-30` 폴더를 열어요.
 2. 메뉴 **Terminal → New Terminal**을 눌러요. 프롬프트 앞에 `(.venv)`가 보이면 준비 끝이에요.
    안 보이면 터미널을 닫고(휴지통 아이콘) 새로 열어 보세요.
+   Windows에서 빨간 글씨가 나오면 [Day 3의 해결 방법](../day03/README.md#windows에서-가상-환경이-안-켜질-때)을 봐요.
 3. 터미널에 아래 명령으로 오늘 폴더를 만들고, 탐색기에서 그 안에 `profile.py`를 만들어요.
 
 ```
@@ -63,6 +64,7 @@ python day04/profile.py
 ### 한 값을 여러 곳에 — card.py
 
 [`card.py`](card.py)를 실행하면 셋째 줄이 `코비 는 3 살이에요.`처럼 나와요.
+맨 위의 `name`만 바꾸면 이름이 들어간 **첫째 줄과 셋째 줄**이 함께 바뀌어요. 둘째 줄은 `age`만 쓰니 그대로예요.
 `print`는 쉼표로 이은 값 사이에 늘 한 칸을 띄워요. 깔끔하게 붙여 쓰는 법은 Day 6에 배워요.
 
 ## 3. 이름 짓기 규칙
@@ -77,7 +79,7 @@ python day04/profile.py
 1. 나만의 프로필 변수 **네 개** 만들기: 문자열·정수·실수·부울이 하나씩 들어가게
    (사는 도시, 하루 공부 시간, 오늘 기온, 커피를 마셨는지 같은 것도 좋아요)
 2. 네 변수를 모두 **`type()`**에 넣어 자료형 확인하기
-3. 영상 댓글에 **`Day 4 완료`**와 함께 출력된 첫 줄 남기기
+3. 영상 댓글에 **`Day 4 완료`**와 함께 출력된 첫 줄 남기기 (실명·나이 대신 별명이나 예시 값으로 바꿔도 좋아요)
 
 <details>
 <summary>정답 예시 (먼저 해 보고 열어 보세요)</summary>
@@ -116,7 +118,7 @@ print(type(had_coffee))
 | 맨 아랫줄 | 이럴 때 | 고치기 |
 |---|---|---|
 | `SyntaxError: invalid decimal literal` | 이름이 숫자로 시작했어요 ([`oops.py`](oops.py)) | 숫자를 뒤로: `name2` |
-| `NameError: name 'Name' is not defined. Did you mean: 'name'?` | 붙일 때와 부를 때 대소문자가 달라요 ([`oops2.py`](oops2.py)) | 이름을 똑같이. 두세 글자 치고 자동 완성을 엔터로 고르면 오타가 줄어요 |
+| `NameError: name 'Name' is not defined. Did you mean: 'name'?` | 붙일 때와 부를 때 대소문자가 달라요 ([`oops2.py`](oops2.py)). `print`가 아니라 괄호 안의 `Name`이 문제예요 | 이름을 똑같이. 두세 글자 치고 자동 완성을 엔터로 고르면 오타가 줄어요 |
 | `NameError: name 'true' is not defined. Did you mean: 'True'?` | `True`를 소문자로 썼어요 | 첫 글자를 대문자로 |
 | 결과가 예전 그대로 | 저장하지 않고 실행했어요 | 저장(`⌘S` / `Ctrl+S`)하고 다시 실행 |
 | `can't open file '…/day04/profile.py': [Errno 2] No such file or directory` | 실습 폴더가 아닌 곳에서 실행했어요 | 터미널이 `AI-Dev-30`에 있는지, `day04/profile.py`가 있는지 확인 |

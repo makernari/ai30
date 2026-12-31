@@ -7,6 +7,7 @@
 1. VS Code로 `AI-Dev-30` 폴더를 열어요.
 2. 메뉴 **Terminal → New Terminal**을 눌러요. 프롬프트 앞에 `(.venv)`가 보이면 준비 끝이에요.
    안 보이면 터미널을 닫고(휴지통 아이콘) 새로 열어 보세요.
+   Windows에서 빨간 글씨가 나오면 [Day 3의 해결 방법](../day03/README.md#windows에서-가상-환경이-안-켜질-때)을 봐요.
 3. 터미널에 아래 명령으로 오늘 폴더를 만들어요. 오늘 파일은 모두 이 안에 만들어요.
 
 ```
@@ -68,7 +69,7 @@ True
 | `total = price * count` | 오른쪽을 먼저 계산(4500 × 3)하고 `total` 이름표를 붙여요 |
 | `total / 2` | 나누어떨어져도 `6750.0`처럼 **실수(float)**로 나와요 |
 | `total // 2` | 몫만 남겨 **정수(int)** `6750` |
-| `total % 1000` | 천 원짜리로 내고 남는 잔돈, 나머지 `500`. `% 2`가 `0`이면 짝수 |
+| `total % 1000` | 천 원짜리로 내고 남는 잔돈, 나머지 `500`. 짝수인지 볼 때는 2로 나눠요: `total % 2`가 `0`이면 짝수, `1`이면 홀수 |
 | `total > 10000` | 비교의 결과는 `True` · `False` |
 
 ### 할인과 계산 순서 — sale.py · more.py
@@ -100,7 +101,7 @@ TypeError: can only concatenate str (not "int") to str
 | `can only concatenate str (not "int") to str` | 문자열에는 문자열만 이어 붙일 수 있고, 정수는 안 돼요 |
 | `~~~~^~~` | **어디서**: `^`가 정확히 `+`를 가리켜요 |
 
-`"3" + 3`은 숫자 6일 수도, 글자 "33"일 수도 있어요. Python은 짐작하지 않고 멈춰요. 어느 쪽인지는 우리가 **형 변환**으로 정해 줘요.
+`"3" + 3`은 숫자 6일 수도, 글자 "33"일 수도 있어요. Python은 짐작하지 않고 멈춰요. 순서를 바꿔 `3 + "3"`으로 써도 `TypeError`인데, 설명은 `unsupported operand type(s) for +: 'int' and 'str'`로 달라져요. 어느 쪽인지는 우리가 **형 변환**으로 정해 줘요.
 
 ## 5. 형 변환 — convert.py
 
@@ -133,6 +134,23 @@ ValueError: invalid literal for int() with base 10: '세 개'
 2. 개수를 `"2"`처럼 따옴표 안의 글자로 넣어 일부러 에러를 낸 뒤 **`int()`로 고쳐** 계산하고, 합계가 10000보다 큰지 비교해 `True`나 `False`를 출력하기
 3. 영상 댓글에 **`Day 5 완료`**와 함께 합계 한 줄 남기기
 
+> **2번에서 곱하기는 에러가 안 나요.** `3800 * "2"`는 글자 `2`를 3800번 이어 붙인 긴 글자가 돼요(`"하" * 3`과 같아요). 에러는 그 글자를 숫자와 **비교할 때** 나요. 합계를 `print`하면 아주 길게 나오니, 이렇게 자료형만 확인해 보세요.
+>
+> ```python
+> price = 3800
+> count = "2"
+> total = price * count
+> print(type(total))
+> print(total > 10000)
+> ```
+>
+> ```
+> <class 'str'>
+> TypeError: '>' not supported between instances of 'str' and 'int'
+> ```
+>
+> 셋째 줄을 `total = price * int(count)`로 고치면 합계가 `7600`이 되고 비교도 돼요.
+
 <details>
 <summary>정답 예시 (먼저 해 보고 열어 보세요)</summary>
 
@@ -162,6 +180,7 @@ False
 | 맨 아랫줄 | 이럴 때 | 고치기 |
 |---|---|---|
 | `TypeError: can only concatenate str (not "int") to str` | 글자와 숫자를 `+`로 섞었어요 ([`oops.py`](oops.py)) | 숫자로 계산하려면 `int("3")`, 글자로 이으려면 `str(3)` |
+| `TypeError: '>' not supported between instances of 'str' and 'int'` | 글자를 숫자와 비교했어요 (미션 2번) | 곱하기 전에 `int(count)`로 바꾸기 |
 | `ValueError: invalid literal for int() with base 10: '세 개'` | 숫자로 바꿀 수 없는 글자를 `int()`에 넣었어요 ([`oops2.py`](oops2.py)) | 따옴표 안에 숫자만: `int("3")` |
 | 결과가 `6750.0`처럼 `.0`이 붙어요 | `/` 나누기는 늘 실수예요 | 몫만 원하면 `//`, 버려도 되면 `int()` |
 | 결과가 예전 그대로 | 저장하지 않고 실행했어요 | 저장(`⌘S` / `Ctrl+S`)하고 다시 실행 |
