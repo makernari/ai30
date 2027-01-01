@@ -55,7 +55,8 @@ $ python day09/fortune.py   # 입력: '코비' / '물병자리'
 재미로 보는 운세예요
 
 # 퀴즈: card.get("color", "없음")의 결과는?
-$ python -c 'card = {"sign": "양자리", "number": 3}; print(card.get("color", "없음"))'
+# (2027-01-01 맥에서 다시 실행. Windows PowerShell 5.1에서도 되는 따옴표로 바꿈)
+$ python -c "card = {'sign': '양자리', 'number': 3}; print(card.get('color', '없음'))"
 없음
 
 # 미션 정답 예시 (2026-12-24, 같은 Python 3.15.2)

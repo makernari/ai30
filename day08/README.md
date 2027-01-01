@@ -7,11 +7,14 @@
 1. VS Code로 `AI-Dev-30` 폴더를 열어요.
 2. 메뉴 **Terminal → New Terminal**을 눌러요. 프롬프트 앞에 `(.venv)`가 보이면 준비 끝이에요.
    안 보이면 터미널을 닫고(휴지통 아이콘) 새로 열어 보세요.
+   Windows에서 빨간 글씨가 나오면 [Day 3의 해결 방법](../day03/README.md#windows에서-가상-환경이-안-켜질-때)을 봐요. `python` 자리에 `.\.venv\Scripts\python.exe`를 넣어 실행해도 돼요.
 3. 터미널에 아래 명령으로 오늘 폴더를 만들어요. 오늘 파일은 모두 이 안에 만들어요.
 
 ```
 mkdir day08
 ```
+
+폴더는 한 번만 만들면 돼요. `already exists`나 `File exists`가 나오면 이미 있다는 뜻이니 그대로 써요.
 
 ## 2. 리스트 만들고 꺼내기 — colors.py
 
@@ -249,8 +252,13 @@ print(a)
 
 **2번**이에요. `b = a`는 이름표만 하나 더 붙였을 뿐, 리스트는 하나예요. 그래서 `b`로 넣은 `3`이 `a`에서도 보여요.
 
+터미널에서 한 줄로 확인해 볼 수도 있어요.
+
 ```
-$ python -c 'a = [1, 2]; b = a; b.append(3); print(a)'
+python -c 'a = [1, 2]; b = a; b.append(3); print(a)'
+```
+
+```
 [1, 2, 3]
 ```
 
