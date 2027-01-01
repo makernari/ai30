@@ -49,19 +49,28 @@ print("Python 버전:", sys.version.split()[0])
 print("가상 환경 켜짐:", sys.prefix != sys.base_prefix)
 ```
 
-`AI-Dev-30`에서 실행해요. 내 컴퓨터에 맞는 한 줄만 입력해요.
+`AI-Dev-30`에서 실행해요. 내 컴퓨터에 맞는 명령만 입력해요.
+
+**Windows**
 
 ```
-Mac      python3 day03/check_env.py
-Windows  python day03/check_env.py
+python day03/check_env.py
 ```
+
+**Mac**
+
+```
+python3 day03/check_env.py
+```
+
+결과는 이렇게 나와요.
 
 ```
 Python 버전: 3.15.2
 가상 환경 켜짐: False
 ```
 
-아직 가상 환경이 없으니 `False`가 맞아요. 버전 숫자는 설치한 Python에 따라 조금 다를 수 있어요(3.15.x면 돼요).
+아직 가상 환경이 없으니 `False`가 맞아요. 버전 숫자는 설치한 Python에 따라 조금 다를 수 있어요(3.15 또는 더 큰 숫자면 돼요).
 
 ## 4. 가상 환경(.venv) 만들기
 
@@ -70,7 +79,7 @@ Python 버전: 3.15.2
 1. Mac은 `Cmd+Shift+P`, Windows는 `Ctrl+Shift+P` → 위쪽에 명령 팔레트가 열려요
 2. `Python: Create Environment` 입력 → 엔터
 3. 종류는 첫 번째 **Venv** (아래 Conda는 이 과목에서 쓰지 않아요)
-4. Python은 **3.15로 시작하는 줄** (Day 2에 설치한 것)
+4. Python은 **Day 2에서 확인한 버전의 줄** (3.15 또는 더 큰 숫자)
 5. 잠시 뒤 탐색기에 `.venv` 폴더가 생겨요. 안은 열어서 고치지 않아요
 6. 터미널 오른쪽 위 휴지통 아이콘으로 터미널을 닫고, 다시 **Terminal › New Terminal**
 7. 프롬프트 맨 앞에 **`(.venv)`**가 붙으면 성공이에요. 오른쪽 아래 상태 막대에도 `.venv`가 보여요
@@ -142,7 +151,7 @@ pip     26.3.1
 | 프롬프트 앞에 `(.venv)`가 없어요 | 휴지통으로 터미널을 닫고 새 터미널 열기. 그래도 없으면 오른쪽 아래 상태 막대에서 `.venv`를 고르기 |
 | `가상 환경 켜짐: False`가 계속 나와요 | `(.venv)`가 붙은 새 터미널에서 `python3`이 아니라 `python`으로 실행했는지 확인 |
 | 명령 팔레트에 `Python: Create Environment`가 없어요 | Day 2에서 Python 확장(Microsoft)을 설치했는지 확인 |
-| 목록에 Python이 여러 줄 보여요 | 3.15로 시작하는 줄을 고르면 돼요. 다른 줄은 원래 있던 Python일 수 있어요 |
+| 목록에 Python이 여러 줄 보여요 | Day 2에서 확인한 버전(3.15 또는 더 큰 숫자)의 줄을 고르면 돼요. 다른 줄은 원래 있던 Python일 수 있어요 |
 | **Windows**: 새 터미널에 빨간 글씨(`Activate.ps1`을 로드할 수 없다, 스크립트를 실행할 수 없다) | PowerShell 실행 정책 때문이에요. 바로 아래 방법대로 하면 돼요 |
 
 ### Windows에서 가상 환경이 안 켜질 때

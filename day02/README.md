@@ -32,12 +32,20 @@
 1. 왼쪽 막대의 **확장(Extensions)** 아이콘 → `Python` 검색 → 만든 곳이 **Microsoft**인 Python 확장 → **Install**
 2. **문서** 폴더 안에 새 폴더 `AI-Dev-30`을 만들어요(AI 대문자, Dev 첫 글자만 대문자, 30은 숫자). 마지막 날까지 이 폴더를 써요
 3. VS Code에서 **File › Open Folder…** → `AI-Dev-30` 선택 → 작성자를 믿느냐고 물으면 **Yes, I trust the authors**
-4. **Terminal › New Terminal** → 버전 확인
+4. **Terminal › New Terminal** → 버전 확인. 내 컴퓨터에 맞는 두 줄만 입력해요
+
+**Windows**
 
 ```
-맥       python3 --version
-Windows  python --version
-공통     git --version
+python --version
+git --version
+```
+
+**Mac**
+
+```
+python3 --version
+git --version
 ```
 
 이렇게 두 줄이 나오면 설치 성공이에요. 끝자리 숫자는 설치한 날에 따라 달라도 괜찮아요.
@@ -115,7 +123,7 @@ print("안녕, 나는 하나야!")
 | 증상 | 해 볼 것 |
 |---|---|
 | Windows에서 `python`을 쳐도 아무 반응이 없거나 Microsoft Store가 열려요 | install manager 설치(1단계)를 먼저 했는지 확인하고, 터미널을 닫았다가 다시 열어요 |
-| Windows에서 `python --version`이 3.15보다 작아요 (**예전 Python**이 있던 컴퓨터) | `where.exe python`으로 어느 Python이 먼저 잡히는지 봐요. `pymanager list`에 3.15가 없으면 `pymanager install 3.15`로 설치해요. 예전 Python은 지우지 않아도 돼요. VS Code에서 `Ctrl+Shift+P` → `Python: Select Interpreter` → **3.15**로 시작하는 줄을 고르고 ▶로 실행해요. Day 3에 가상 환경을 만들 때도 3.15를 골라요 |
+| Windows에서 `python --version`이 3.15보다 작아요 (**예전 Python**이 있던 컴퓨터) | `where.exe python`으로 어느 Python이 먼저 잡히는지 봐요. `pymanager list`에 3.15가 없으면 `pymanager install 3.15`로 설치해요. `pymanager`를 찾을 수 없다고 나오면 위 Windows 설치 1번부터 해요. 예전 Python은 지우지 않아도 돼요. VS Code에서 `Ctrl+Shift+P` → `Python: Select Interpreter` → **3.15 또는 더 큰 숫자**의 줄을 고르고 ▶로 실행해요. Day 3에 가상 환경을 만들 때도 같은 줄을 골라요 |
 | VS Code 터미널에서 빨간 글씨 / 명령을 못 찾아요 | 설치 뒤에 VS Code를 완전히 껐다 켜고 다시 해 봐요(새로 설치한 프로그램은 다시 열어야 보여요) |
 | 맥에서 `command not found: python` | 맥은 `python3`로 입력해요 |
 | 맥에서 `git --version`을 쳤더니 설치 창이 떠요 | 정상이에요. Install을 누르고 끝난 뒤 다시 입력해요 |
