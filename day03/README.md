@@ -165,7 +165,7 @@ pip     26.3.1
 .\.venv\Scripts\python.exe -m pip list
 ```
 
-첫 줄의 결과가 `가상 환경 켜짐: True`면 성공이에요. Day 4부터도 `python` 자리에 `.\.venv\Scripts\python.exe`를, `pip` 자리에 `.\.venv\Scripts\python.exe -m pip`를 쓰면 돼요.
+첫 줄의 결과가 `가상 환경 켜짐: True`면 성공이에요. Day 4부터도 `python` 자리에 `.\.venv\Scripts\python.exe`를, `pip` 자리에 `.\.venv\Scripts\python.exe -m pip`를 쓰면 돼요. 예를 들어 Day 12의 `pip install pydantic`은 `.\.venv\Scripts\python.exe -m pip install pydantic`으로 입력해요.
 
 **방법 2. 새 터미널마다 자동으로 켜지게 하기**
 
