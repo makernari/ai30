@@ -18,6 +18,7 @@
 1. VS Code로 `AI-Dev-30` 폴더를 열어요.
 2. 메뉴 **Terminal → New Terminal**을 눌러요. 프롬프트 앞에 `(.venv)`가 보이면 준비 끝이에요.
    안 보이면 터미널을 닫고(휴지통 아이콘) 새로 열어 보세요.
+   Windows에서 빨간 글씨가 나오면 [Day 3의 해결 방법](../day03/README.md#windows에서-가상-환경이-안-켜질-때)을 봐요. `python` 자리에 `.\.venv\Scripts\python.exe`를 넣어 실행해도 돼요.
 3. 터미널에 아래 명령으로 오늘 폴더를 만들어요.
 
 ```
