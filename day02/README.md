@@ -78,7 +78,7 @@ print("내 컴퓨터에서 Python이 돌아가요.")
 
 ## 4. 일부러 틀려 보기 — command not found
 
-맥 터미널에 `python`(3 없이)으로 실행하면 이렇게 나와요. Windows는 `python`이 맞는 명령이라 이 에러가 나지 않아요. 읽는 법만 봐 두세요.
+맥 터미널에 `python`(3 없이)으로 실행하면 이렇게 나와요. Windows는 `python`과 `python3`가 모두 돼서 이 에러가 나지 않아요. 읽는 법만 봐 두세요.
 
 ```
 % python day02/hello.py
@@ -89,9 +89,9 @@ zsh: command not found: python
 |---|---|
 | `command not found` | **무엇이**: 명령을 찾지 못했어요 |
 | `python` | **무엇을**: 이 이름의 명령 |
-| 고치는 법 | **어떻게**: 맥은 `python3 day02/hello.py`, Windows는 `python day02/hello.py` |
+| 고치는 법 | **어떻게**: 맥은 `python3 day02/hello.py`. Windows는 `python`과 `python3` 둘 다 돼요 |
 
-Day 3에 가상 환경을 만들면 맥에서도 `python` 한 단어로 돼요.
+이 강의에서 Windows 명령은 `python`으로 적어요. Day 3에 가상 환경을 만들면 그때부터는 맥과 Windows 모두 `python`을 써요.
 
 ## 5. 오늘의 미션
 
