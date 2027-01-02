@@ -181,7 +181,6 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 - [`check_env.py`](check_env.py): 오늘의 확인 파일 (`day03/` 안에 두면 돼요)
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 macOS 터미널에서 실제로 실행한 기록
-- [`day03_slides.pdf`](day03_slides.pdf): 영상 슬라이드 21장(PDF)
 
 ## 내일 · Day 4
 

@@ -436,7 +436,6 @@ git push
 - [`fortune/fixtures/fortune_sample.json`](fortune/fixtures/fortune_sample.json): 견본 답
 - [`gitignore.txt`](gitignore.txt): 오늘 고친 `.gitignore`와 같은 내용
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day28_slides.pdf`](day28_slides.pdf): 영상 슬라이드 21장(PDF)
 - `.env`와 내 기록 `fortune/data`는 이 저장소에 **없어요**. 각자 내 컴퓨터에만 생겨요.
 
 ## 내일 · Day 29

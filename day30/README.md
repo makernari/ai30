@@ -202,7 +202,6 @@ Vercel에 키를 등록하고 저장했는데 여전히 키가 없다고 나와�
 - [`extra_saju/`](extra_saju/): 사주풀이 확장 예시
 - [`README_example.md`](README_example.md): 내 저장소 README 예시
 - [`.env.example`](.env.example) · [`run_log.txt`](run_log.txt): 실제 실행 기록
-- [`day30_slides.pdf`](day30_slides.pdf): 영상 슬라이드 29장(PDF)
 
 ## 더 해 보고 싶다면
 

@@ -397,7 +397,6 @@ Git 메시지는 에러가 아니어도 **맨 아랫줄**에 다음 할 일을 �
 - [`notes.md`](notes.md): 오늘의 따라 하기 기록 파일(첫 커밋 때 모양)
 - [`notes2.md`](notes2.md): 한 줄을 더한 뒤 모양(일부러 틀려 보기 · `git diff`)
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록(미션 정답 예시를 겸해요)
-- [`day20_slides.pdf`](day20_slides.pdf): 영상 슬라이드 22장(PDF)
 
 ## 내일 · Day 21
 

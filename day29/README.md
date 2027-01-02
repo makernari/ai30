@@ -288,7 +288,6 @@ AI가 만든 화면 파일에 내 Gemini 키가 적혀 있어요. 어떻게 할�
 
 - [`fortune/`](fortune/): 오늘 끝난 모습. `docs/`는 종이 세 장과 내려받은 그림, `web/`은 안티그래비티가 만든 예시 화면과 줄인 그림. 그림은 Gemini로 만들었어요
 - [`프롬프트.md`](프롬프트.md) · [`.env.example`](.env.example) · [`run_log.txt`](run_log.txt): 실제 실행 기록
-- [`day29_slides.pdf`](day29_slides.pdf): 영상 슬라이드 30장(PDF)
 
 ## 내일 · Day 30
 

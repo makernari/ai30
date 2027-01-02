@@ -368,7 +368,6 @@ git branch -d day21-readme
 - [`README_example.md`](README_example.md): 오늘 쓴 프로젝트 소개 글(내 실습 폴더 맨 위에 `README.md`라는 이름으로 만들어요)
 - [`notes.md`](notes.md): 한 줄을 더한 `day20/notes.md`
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록(미션 정답 예시를 겸해요)
-- `day21_slides.pdf`: 영상 슬라이드 20장(PDF)
 
 ## 내일 · Day 22
 

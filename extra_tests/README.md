@@ -475,7 +475,6 @@ pytest fortune -q
   - [`test_cli.py`](fortune/test_cli.py) · [`test_client.py`](fortune/test_client.py) · [`test_models.py`](fortune/test_models.py): 테스트 열 개
   - [`fixtures/fortune_sample.json`](fortune/fixtures/fortune_sample.json): `--offline`으로 읽는 견본 답
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`extra_tests_slides.pdf`](extra_tests_slides.pdf): 영상 슬라이드 21장(PDF)
 - `.env`와 기록 폴더 `fortune/data`는 이 저장소에 **없어요**. 각자 내 컴퓨터에만 만들어요.
 
 ## 함께 보기

@@ -322,7 +322,6 @@ print("기록", len(rows), "행, 별자리 종류", len(set(signs)))
 - [`quiz.py`](quiz.py): 퀴즈 코드
 - [`mission_example.py`](mission_example.py): 미션 정답 예시(미션 2)
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록(결과 파일 두 개의 내용 포함)
-- [`day18_slides.pdf`](day18_slides.pdf): 영상 슬라이드 20장(PDF)
 
 실행하면 `day18` 폴더에 `history.csv` · `history.json` · `bad_rows.csv`가 생겨요. 이 저장소에는 올리지 않았어요(여러분 컴퓨터에서 만들어지는 파일이에요).
 

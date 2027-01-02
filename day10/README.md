@@ -290,7 +290,6 @@ print(f"{sign}의 행운의 숫자는 {number}")
 - [`comp.py`](comp.py): `for` + `append`와 컴프리헨션 비교, `if`로 걸러 내기
 - [`mission_example.py`](mission_example.py): 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day10_slides.pdf`](day10_slides.pdf): 영상 슬라이드 20장(PDF)
 
 ## 내일 · Day 11
 

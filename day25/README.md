@@ -361,7 +361,6 @@ git commit -m "Day 25: 파이썬으로 API 호출"
 - [`ask_gemini.py`](ask_gemini.py): Gemini에 첫 질문(키는 `.env`에서 읽어요)
 - [`quiz.py`](quiz.py) · [`mission_example.py`](mission_example.py): 퀴즈 코드와 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day25_slides.pdf`](day25_slides.pdf): 영상 슬라이드 21장(PDF)
 - `.env`는 이 저장소에 **없어요**. 각자 내 컴퓨터에만 만들어요.
 
 ## 내일 · Day 26

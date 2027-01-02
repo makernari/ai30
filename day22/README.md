@@ -393,7 +393,6 @@ git push
 - [`slogan.txt`](slogan.txt): 충돌을 해결한 뒤의 한 줄
 - [`notes.md`](notes.md): 미션 ③ 예시(`day20/notes.md`에 이어 적은 모양)
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day22_slides.pdf`](day22_slides.pdf): 영상 슬라이드 21장(PDF)
 
 `key_backup.txt`는 키를 적어 두는 나쁜 예라서 이 폴더에 넣지 않았어요.
 

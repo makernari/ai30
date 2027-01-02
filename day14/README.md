@@ -299,7 +299,6 @@ for card in [Fortune("코비", "물병자리", 7), Fortune("모모", "양자리"
 - [`quiz.py`](quiz.py): 퀴즈 코드(`Counter`)
 - [`mission_example.py`](mission_example.py): 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day14_slides.pdf`](day14_slides.pdf): 영상 슬라이드 19장(PDF)
 
 ## 둘째 주 완주 🎉
 

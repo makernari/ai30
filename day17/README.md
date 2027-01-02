@@ -337,7 +337,6 @@ True 코비
 - [`quiz.py`](quiz.py): 퀴즈 코드
 - [`mission_example.py`](mission_example.py): 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day17_slides.pdf`](day17_slides.pdf): 영상 슬라이드 19장(PDF)
 
 실행하면 `day17` 폴더에 `fortunes.json` · `history.json`이 생겨요. 이 저장소에는 올리지 않았어요(여러분 컴퓨터에서 만들어지는 파일이에요).
 

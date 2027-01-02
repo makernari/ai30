@@ -137,7 +137,6 @@ print("안녕, 나는 하나야!")
 
 - [`hello.py`](hello.py): 따라 하기 두 줄 코드
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 macOS 터미널에서 실제로 실행한 기록
-- [`day02_slides.pdf`](day02_slides.pdf): 영상 슬라이드 22장(PDF)
 
 ## 내일 · Day 3
 

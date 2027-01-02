@@ -266,7 +266,6 @@ else:
 - [`oops.py`](oops.py) · [`oops2.py`](oops2.py): 일부러 에러를 내는 예(실행하면 에러가 나는 게 정상)
 - [`mission_example.py`](mission_example.py): 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day06_slides.pdf`](day06_slides.pdf): 영상 슬라이드 18장(PDF)
 
 ## 내일 · Day 7
 

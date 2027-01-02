@@ -268,7 +268,6 @@ FORTUNE_NICKNAME 없음
 - [`quiz.py`](quiz.py): 퀴즈 코드
 - [`mission_example.py`](mission_example.py): 미션 정답 예시
 - [`run_log.txt`](run_log.txt): 강의를 만들 때 실제로 실행한 기록
-- [`day19_slides.pdf`](day19_slides.pdf): 영상 슬라이드 19장(PDF)
 - `.env`는 이 저장소에 **없어요**. 각자 내 컴퓨터에만 만들어요.
 
 ## 내일 · Day 20
