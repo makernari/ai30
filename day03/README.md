@@ -99,7 +99,7 @@ Package Version
 pip     26.3.1
 ```
 
-`pip --version` 결과 가운데의 `.venv`는 이 공구함의 pip이라는 뜻이에요. Windows에서는 가운데가 `.venv\Lib\site-packages\pip`로 나와요. 패키지 설치는 Day 12에 해요.
+`pip --version` 결과 가운데의 `.venv`는 이 가상 환경의 pip이라는 뜻이에요. Windows에서는 가운데가 `.venv\Lib\site-packages\pip`로 나와요. 패키지 설치는 Day 12에 해요.
 
 ## 5. 에러 읽기: can't open file
 
@@ -121,7 +121,7 @@ pip     26.3.1
 ## 6. 오늘의 미션
 
 1. `cd day03`으로 들어가서 `python check_env.py`를 **파일 이름만으로** 실행해 보고, `cd ..`로 다시 나오기
-2. `pip list`로 공구함 안 확인하기
+2. `pip list`로 가상 환경 안 확인하기
 3. 영상 댓글에 **`Day 3 완료`**와 함께 `check_env.py` 결과 두 줄 남기기
 
 <details>
@@ -158,7 +158,7 @@ pip     26.3.1
 
 **방법 1. 설정을 바꾸지 않고 실행하기 (먼저 해 보세요)**
 
-`.venv` 안의 Python을 직접 불러요. `(.venv)`가 안 보여도 같은 공구함을 써요. `AI-Dev-30`에서 입력해요.
+`.venv` 안의 Python을 직접 불러요. `(.venv)`가 안 보여도 같은 가상 환경을 써요. `AI-Dev-30`에서 입력해요.
 
 ```powershell
 .\.venv\Scripts\python.exe day03/check_env.py
